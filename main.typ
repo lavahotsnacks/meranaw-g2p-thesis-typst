@@ -15,6 +15,7 @@
 #counter(page).update(1)
 #set page(numbering: "1")
 
+#standalone.update(false)
 #set heading(numbering: none)
 #include "chapters/00-abstract.typ"
 
@@ -23,7 +24,6 @@
 #outline(depth: 2, title: none)
 
 #pagebreak()
-#standalone.update(false)
 #counter(heading).update(0)
 #set heading(numbering: "1.1")
 
