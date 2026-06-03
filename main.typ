@@ -1,0 +1,43 @@
+#import "lib/config.typ": meta, styles
+#import "lib/theme.typ": theme
+#import "lib/cover.typ": cover-page
+#import "lib/context.typ": standalone
+
+#let guide = styles.at(meta.thesis.style_guide)
+#set document(author: meta.authors.at(0).name, title: meta.thesis.title)
+#show: theme
+
+#set page(numbering: none)
+#cover-page()
+#pagebreak()
+#counter(page).update(1)
+#set page(numbering: "1")
+
+#set heading(numbering: none)
+#include "chapters/00-abstract.typ"
+
+#pagebreak()
+= Table of Contents
+#outline(depth: 2, title: none)
+
+#pagebreak()
+#standalone.update(false)
+#counter(heading).update(0)
+#set heading(numbering: "1.1")
+
+#include "chapters/01-introduction.typ"
+#if meta.page.page_break_between_chapters { pagebreak() }
+#include "chapters/02-literature.typ"
+#if meta.page.page_break_between_chapters { pagebreak() }
+#include "chapters/03-methodology.typ"
+#if meta.page.page_break_between_chapters { pagebreak() }
+#include "chapters/04-results.typ"
+#if meta.page.page_break_between_chapters { pagebreak() }
+#include "chapters/05-conclusion.typ"
+
+#if meta.page.page_break_between_chapters { pagebreak() }
+#bibliography("reference.bib", style: "./" + guide.csl + ".csl", title: "References")
+
+#if meta.page.page_break_between_chapters { pagebreak() }
+#set heading(numbering: none)
+#include "chapters/06-appendices.typ"
