@@ -39,11 +39,11 @@
             #text(weight: "bold")[#upper(it.body)]
           ])
         } else {
-          block(width: 100%, below: 2em, align(center, it))
+          block(width: 100%, below: 2em, align(center)[#upper(it.body)])
         }
       }
     } else {
-      block(width: 100%, below: 2em, align(center, it))
+      block(width: 100%, below: 2em, align(center)[#upper(it.body)])
     }
   }
 
