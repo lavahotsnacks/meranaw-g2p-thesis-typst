@@ -1,33 +1,12 @@
+#import "letterhead.typ": msu-header
+#let meta = toml("../metadata.toml")
+
 #set text(font: "Arial")
 #set par(justify: true)
 
 #set page(
   margin: (top: 100pt, bottom: 1in, left: 1in, right: 1in),
-  
-  header: [
-    #grid(
-      columns: (auto, 1fr),
-      align: (left + horizon, right + horizon),
-      
-      stack(
-        dir: ltr,
-        spacing: 12pt,
-        image("logo-msu.png", height: 50pt),
-        image("logo-cics.png", height: 50pt)
-      ),
-      
-      [
-        #set par(leading: 0.25em) 
-        
-        #text(size: 8pt)[REPUBLIC OF THE PHILIPPINES] \
-        #text(size: 11pt, weight: "bold", fill: rgb("#662028"))[MINDANAO STATE UNIVERSITY] \
-        #text(size: 9pt, weight: "bold")[COLLEGE OF INFORMATION AND COMPUTING SCIENCES] \
-        #text(size: 9pt, weight: "bold")[Bachelor of Science in Computer Science] \
-        #text(size: 8pt)[MARAWI CITY, 9700]
-      ]
-    )
-    #line(length: 100%, stroke: 0.5pt)
-  ]
+  header: msu-header(),
 )
 
 May 11, 2026
@@ -57,22 +36,22 @@ Hoping for kind consideration of this request, and thank you for the time.
 #show link: underline
 
 #grid(
-  columns: (1fr, 1fr), // Splits the page into two equal columns
+  columns: (1fr, 1fr),
   [
     Best regards,
-    
+
     #v(2em)
-    
+
     *Abdul Hamid B. Mangorangca* \
     Bachelor of Science in Computer Science \
-    #link("mailto:mangorangca.ab181@s.msumain.edu.ph")[mangorangca.ab181\@s.msumain.edu.ph] \
+    #link("mailto:" + meta.authors.at(0).email)[#meta.authors.at(0).email] \
   ],
   [
     Noted by:
-    
+
     #v(2em)
-    
-    *Prof. Johaira R. Isra* \
-    Thesis Adviser
+
+    *#meta.adviser.name* \
+    #meta.adviser.label
   ]
 )

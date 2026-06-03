@@ -1,34 +1,15 @@
+#import "letterhead.typ": msu-header
+#let meta = toml("../metadata.toml")
+
 #set text(font: "Arial", size: 11pt)
 #set par(justify: true)
 
-// Link formatting for the email address
 #show link: set text(blue)
 #show link: underline
 
-// *** PAGE 1: FIRST PAGE WITH FULL LETTERHEAD ***
 #set page(
   margin: (top: 120pt, bottom: 1in, left: 1in, right: 1in),
-  header: [
-    #grid(
-      columns: (auto, 1fr),
-      align: (left + horizon, right + horizon),
-      stack(
-        dir: ltr,
-        spacing: 12pt,
-        image("logo-msu.png", height: 50pt),
-        image("logo-cics.png", height: 50pt)
-      ),
-      [
-        #set par(leading: 0.25em)
-        #text(size: 8pt)[REPUBLIC OF THE PHILIPPINES] \
-        #text(size: 11pt, weight: "bold", fill: rgb("#662028"))[MINDANAO STATE UNIVERSITY] \
-        #text(size: 9pt, weight: "bold")[COLLEGE OF INFORMATION AND COMPUTING SCIENCES] \
-        #text(size: 9pt, weight: "bold")[Bachelor of Science in Computer Science] \
-        #text(size: 8pt)[MARAWI CITY, 9700]
-      ]
-    )
-    #line(length: 100%, stroke: 0.5pt)
-  ],
+  header: msu-header(),
   footer: context [
     #set text(size: 9pt)
     #align(center)[#counter(page).get().first()]
@@ -64,21 +45,20 @@ This ensures the expert's contribution to Meranaw computational linguistics is r
 
 #pagebreak()
 
-// *** SIGNATURE BLOCK ***
 #grid(
   columns: (1fr, 1fr),
   [
     Prepared by:
     #v(3.5em)
-    *Abdul Hamid B. Mangorangca* \
+    *#meta.authors.at(0).name* \
     Bachelor of Science in Computer Science \
-    #link("mailto:mangorangca.ab181@s.msumain.edu.ph")[mangorangca.ab181\@s.msumain.edu.ph] \
+    #link("mailto:" + meta.authors.at(0).email)[#meta.authors.at(0).email] \
   ],
   [
     Noted by:
     #v(3.5em)
-    *Prof. Johaira R. Isra* \
-    Thesis Adviser
+    *#meta.adviser.name* \
+    #meta.adviser.label
   ]
 )
 
