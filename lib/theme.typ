@@ -17,7 +17,23 @@
   set text(size: guide.body_size, lang: meta.document.language)
   set par(justify: true, leading: 0.65em)
   set heading(numbering: "1.1")
-  show heading.where(level: 1): it => align(center, it)
+  show heading.where(level: 1): it => {
+    if meta.page.chapter_heading_two_line {
+      context {
+        if state("in-chapters", false).get() {
+          let n = counter(heading).get().first()
+          block(width: 100%, below: 2em, align(center)[
+            #text(weight: "regular")[CHAPTER #numbering("I", n)] \
+            #text(weight: "bold")[#upper(it.body)]
+          ])
+        } else {
+          block(width: 100%, below: 2em, align(center, it))
+        }
+      }
+    } else {
+      block(width: 100%, below: 2em, align(center, it))
+    }
+  }
 
   // code
   show raw.where(block: true): block.with(

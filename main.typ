@@ -3,6 +3,8 @@
 #import "lib/cover.typ": cover-page
 #import "lib/context.typ": standalone
 
+#let in-chapters = state("in-chapters", false)
+
 #let guide = styles.at(meta.thesis.style_guide)
 #set document(author: meta.authors.at(0).name, title: meta.thesis.title)
 #show: theme
@@ -25,6 +27,7 @@
 #counter(heading).update(0)
 #set heading(numbering: "1.1")
 
+#in-chapters.update(true)
 #include "chapters/01-introduction.typ"
 #if meta.page.page_break_between_chapters { pagebreak() }
 #include "chapters/02-literature.typ"
@@ -34,6 +37,8 @@
 #include "chapters/04-results.typ"
 #if meta.page.page_break_between_chapters { pagebreak() }
 #include "chapters/05-conclusion.typ"
+
+#in-chapters.update(false)
 
 #if meta.page.page_break_between_chapters { pagebreak() }
 #bibliography("reference.bib", style: "./" + guide.csl + ".csl", title: "References")
