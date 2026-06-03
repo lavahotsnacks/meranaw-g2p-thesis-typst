@@ -4,7 +4,6 @@
   margin: (left: 1.5in, right: 1in, top: 1in, bottom: 1in),
 )
 #set par(justify: true, leading: 0.65em)
-#show heading.where(level: 1): it => align(center, it)
 #show: body => context {
   if state("ch-standalone", true).get() {
     set text(size: 12pt, lang: "en")
