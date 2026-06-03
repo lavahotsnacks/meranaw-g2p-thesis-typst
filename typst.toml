@@ -1,0 +1,2 @@
+[tool.tinymist]
+entrypoint = "main.typ"

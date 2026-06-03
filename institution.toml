@@ -1,0 +1,12 @@
+[university]
+name = "Mindanao State University"
+college = "College of Information and Computing Sciences"
+campus = "Marawi City"
+
+[degree]
+name = "Bachelor of Science in Computer Science"
+
+# labels: proposal, manuscript
+[labels]
+proposal = "An Undergraduate Thesis Proposal"
+manuscript = "An Undergraduate Thesis Manuscript"

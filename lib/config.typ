@@ -1,0 +1,22 @@
+#let meta = toml("../metadata.toml")
+#let inst = toml("../institution.toml")
+
+// style guides: apa, ieee, chicago
+
+#let styles = (
+  apa: (
+    body_size: 12pt,
+    font: "Times New Roman",
+    csl: "apa",
+  ),
+  ieee: (
+    body_size: 10pt,
+    font: "Times New Roman",
+    csl: "ieee",
+  ),
+  chicago: (
+    body_size: 12pt,
+    font: "Times New Roman",
+    csl: "chicago-author-date",
+  ),
+)

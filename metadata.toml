@@ -1,0 +1,30 @@
+[thesis]
+title = "A Rule-Based Grapheme-to-Phoneme Conversion System for Meranaw Using a Finite-State Transducer"
+cover_style = "4" # 1, 2, 3, 4
+style_guide = "apa" # apa, ieee, chicago
+type = "proposal" # proposal, manuscript
+title_lines = [
+  "A Rule-Based Grapheme-to-Phoneme",
+  "Conversion System for Meranaw",
+  "Using a Finite-State Transducer"
+]
+
+[[authors]]
+name = "Abdul Hamid B. Mangorangca"
+email = "mangorangca.ab181@s.msumain.edu.ph"
+
+# [[authors]]
+# name = "Partner Name"
+# email = "partner@example.com"
+
+[adviser]
+show = true
+name = "Prof. Johaira R. Isra"
+label = "Thesis Adviser"
+
+[document]
+date = "June 3, 2026"
+language = "en"
+
+[page]
+page_break_between_chapters = true
