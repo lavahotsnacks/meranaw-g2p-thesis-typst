@@ -3,6 +3,9 @@
 #apply-setup()
 #show: body => apply-standalone(body)
 
+#context { state("ch-number").update(1) }
+#counter(heading).update(0)
+
 = Introduction
 
 == Background of the Study
