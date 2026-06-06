@@ -19,7 +19,7 @@
 ]
 
 #let inst-context() = [
-  #inst.labels.at(meta.thesis.type) \
+  #meta.thesis.label \
   Presented to the Faculty of the \
   #inst.university.college \
   #inst.university.name \
@@ -31,6 +31,16 @@
   of the Requirements for the Degree \
   #inst.degree.name
 ]
+
+#let render-title() = {
+  if meta.thesis.title_mode == "single" {
+    text(size: title-size, weight: "bold")[#meta.thesis.title]
+  } else {
+    for line in meta.thesis.title_lines [
+      #text(size: title-size, weight: "bold")[#line] \
+    ]
+  }
+}
 
 // cover 1: base scale
 
@@ -46,7 +56,7 @@
     #set par(justify: false)
 
     #v(sp-xl)
-    #text(size: title-size, weight: "bold")[#meta.thesis.title]
+    #render-title()
     #v(sp-md)
     #inst-context()
     #v(sp-sm)
@@ -62,7 +72,7 @@
   ]
 }
 
-// cover 2: 1.25x scale, pyramid title
+// cover 2: 1.25x scale
 
 #let cover2() = {
   // scale: 0.5 1.25 2.5 4 5 em
@@ -76,11 +86,7 @@
     #set par(justify: false)
 
     #v(sp-xl)
-
-    #for line in meta.thesis.title_lines [
-      #text(size: title-size, weight: "bold")[#line] \
-    ]
-
+    #render-title()
     #v(sp-md)
     #inst-context()
     #v(sp-sm)
@@ -102,9 +108,7 @@
   align(center)[
     #set par(justify: false)
 
-    #for line in meta.thesis.title_lines [
-      #text(size: title-size, weight: "bold")[#line] \
-    ]
+    #render-title()
 
     #v(1fr)
     #inst-context()
@@ -129,9 +133,7 @@
 
     #v(1fr)
 
-    #for line in meta.thesis.title_lines [
-      #text(size: title-size, weight: "bold")[#line] \
-    ]
+    #render-title()
 
     #v(0.75fr)
     #inst-context()
@@ -149,8 +151,6 @@
     #v(1fr)
   ]
 }
-
-// covers: 1, 2, 3, 4
 
 // dispatch
 
