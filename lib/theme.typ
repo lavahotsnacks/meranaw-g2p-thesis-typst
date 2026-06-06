@@ -33,7 +33,8 @@
           ])
         } else if is_standalone and not was_shown {
           state("ch-title-shown", false).update(true)
-          let n = counter(heading).get().first()
+          let ch_n = state("ch-number", 0).get()
+          let n = if ch_n > 0 { ch_n } else { counter(heading).get().first() }
           block(width: 100%, below: 2em, align(center)[
             #text(weight: "regular")[CHAPTER #numbering("I", n)] \
             #text(weight: "bold")[#upper(it.body)]
