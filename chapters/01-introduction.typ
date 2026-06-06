@@ -61,6 +61,4 @@ To design, implement, and evaluate a rule-based grapheme-to-phoneme conversion s
 
 == Significance of the Study
 
-== Definition of Terms
-
 #bibliography-guard()
