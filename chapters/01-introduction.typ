@@ -27,7 +27,7 @@ The Philippines has 170 indigenous languages, and only few have received computa
 // Regional / Meranaw Context
 
       // What Linguists Have Documented About Meranaw Pronunciation
-Meranaw, a language spoken by over one million people primarily in Lanao del Sur, Mindanao, has long had linguistic documentation. The language features a schwa vowel /ə/ (written as "e") and a contrast between plain and heavy obstruent consonants. @lobel_maranao_2009 documented this contrast, identifying the ejective consonants /k'/, /p'/, /t'/, and /s'/.
+Meranaw, a language spoken by over one million people primarily in Lanao del Sur, Mindanao, has long had linguistic documentation. The language features a schwa vowel /ə/ (written as "e") and a contrast between plain and heavy obstruent consonants. #cite(<lobel_maranao_2009>, form: "author") documented this contrast identifying the ejective consonants /k'/, /p'/, /t'/, and /s'/.
 
 // Gap
 
@@ -39,11 +39,7 @@ This study addresses this gap by building the first executable G2P system for Me
 
 == Statement of the Problem
 
-//  [Paragraph 1: You add — state the gap. What is missing and what does it block?]
-
-The phonological descriptions published by linguists are written in prose for a human academic audience; they cannot be directly executed by a computer. No one has yet formalized these descriptions into a computational model capable of producing phonemic transcriptions from Meranaw text. [You add — what kind of gap is this? Why does this distinction matter? Existing tools prove encoding is possible but lack Meranaw mappings?]
-
-//  [Paragraph 3: You add — the research question.]
+// The descriptions published by linguists about Meranaw are written in prose form. They are interpretable by human readers, but they cannot be directly executed by a computer. No one has yet formalized these descriptions into a computational model, capable of producing phonemic transcriptions from Meranaw text.
 
 == Research Objectives
 
