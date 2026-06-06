@@ -28,4 +28,4 @@ language = "en"
 
 [page]
 page_break_between_chapters = true
-chapter_heading_two_line = false
+chapter_heading_two_line = true
