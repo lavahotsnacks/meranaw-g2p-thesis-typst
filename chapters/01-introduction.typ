@@ -57,8 +57,8 @@ To design, implement, and evaluate a rule-based grapheme-to-phoneme conversion s
 - To implement the formulated G2P rules into a finite state transducer system
 - To evaluate the developed FST-based Meranaw G2P system
 
-== Scope and Limitation
-
 == Significance of the Study
+
+== Scope and Limitation
 
 #bibliography-guard()
