@@ -59,12 +59,18 @@ To design, implement, and evaluate a rule-based grapheme-to-phoneme conversion s
 
 == Significance of the Study
 
-The Meranaw people benefit the most from the study. No computational tool exists to verify how a written Meranaw word should be pronounced. Teachers developing Meranaw materials and learners studying the language rely on human instructors for pronunciation guidance. The system provides a pronunciation reference that can be used in digital tools including dictionaries and language learning applications.
+The Meranaw people benefit the most from this study. No computational tool exists to verify how a written Meranaw word should be pronounced. Teachers developing Meranaw materials and learners studying the language rely on human instructors for pronunciation guidance. The system provides a pronunciation reference that can be used in digital tools including dictionaries and language learning applications.
 
-Researchers, including NLP practitioners and students working on similar projects, benefit from the study. The system is the first computational tool for a Mindanao language or a language of the Moro ethnolinguistic group. Philippine NLP tools are concentrated on Tagalog, Cebuano, and Hiligaynon. Researchers working on other languages must build pronunciation systems from scratch. The system and the study serve as a reference to a rule-based approach. The documented methodology lowers the barrier for researchers tackling similar G2P problems for other low-resource languages.
+Researchers, including NLP practitioners and students working on similar projects, benefit from this study. The system is the first computational tool for a Mindanao language or a language of the Moro ethnolinguistic group. Philippine NLP tools are concentrated on Tagalog, Cebuano, and Hiligaynon. Researchers working on other languages must build pronunciation systems from scratch. The system and the study serve as a reference to a rule-based approach. The documented methodology lowers the barrier for researchers tackling similar G2P problems for other low-resource languages.
 
-Speech technology developers working on TTS and ASR for Austronesian languages benefit from the study. They gain a prerequisite component that did not previously exist for Meranaw. Text-to-Speech and automatic speech recognition systems need a G2P module to convert written text into pronunciation data. Without it, speech technology cannot start. This system provides the missing layer and enables development of future Meranaw speech applications.
+Speech technology developers working on TTS and ASR for Austronesian languages benefit from this study. They gain a prerequisite component that did not previously exist for Meranaw. Text-to-Speech and automatic speech recognition systems need a G2P module to convert written text into pronunciation data. Without it, speech technology cannot start. The system provides the missing layer and enables development of future Meranaw speech applications.
 
 == Scope and Limitation
+
+This study covers word-level grapheme-to-phoneme conversion for Meranaw. The system accepts a word in the modern orthography established by #cite(<lobel_maranao_2009>, form: "author"). The system handles phonological processes: mapping written symbols to their corresponding sound symbols and applying context-sensitive sound changes. The output is a phonemic transcription in IPA. The system uses a rule-based approach. Evaluation is conducted against a representative sample of Meranaw words validated by a linguistic expert. Performance is measured by comparing the system's output to reference transcriptions.
+
+This study excludes some areas. Sentence-level grapheme-to-phoneme conversion, such as how pronunciation changes when words meet in connected speech, is not accounted for. Output is limited to the phonemic level and does not include fine phonetic detail. The system operates on the surface spelling of each word.
+
+This study has some constraints beyond its control. The availability of qualified linguistic experts was limited. The evaluation sample is representative but not exhaustive, as the dataset it was extracted from had some limitations. The system encodes only the phonological rules documented in published literature. Any processes not yet described by linguists are not accounted for.
 
 #bibliography-guard()
