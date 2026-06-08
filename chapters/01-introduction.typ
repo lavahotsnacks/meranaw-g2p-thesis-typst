@@ -59,6 +59,12 @@ To design, implement, and evaluate a rule-based grapheme-to-phoneme conversion s
 
 == Significance of the Study
 
+The Meranaw people benefit the most from the study. No computational tool exists to verify how a written Meranaw word should be pronounced. Teachers developing Meranaw materials and learners studying the language rely on human instructors for pronunciation guidance. The system provides a pronunciation reference that can be used in digital tools including dictionaries and language learning applications.
+
+Researchers, including NLP practitioners and students working on similar projects, benefit from the study. The system is the first computational tool for a Mindanao language or a language of the Moro ethnolinguistic group. Philippine NLP tools are concentrated on Tagalog, Cebuano, and Hiligaynon. Researchers working on other languages must build pronunciation systems from scratch. The system and the study serve as a reference to a rule-based approach. The documented methodology lowers the barrier for researchers tackling similar G2P problems for other low-resource languages.
+
+Speech technology developers working on TTS and ASR for Austronesian languages benefit from the study. They gain a prerequisite component that did not previously exist for Meranaw. Text-to-Speech and automatic speech recognition systems need a G2P module to convert written text into pronunciation data. Without it, speech technology cannot start. This system provides the missing layer and enables development of future Meranaw speech applications.
+
 == Scope and Limitation
 
 #bibliography-guard()
