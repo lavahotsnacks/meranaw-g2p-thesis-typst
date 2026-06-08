@@ -8,6 +8,8 @@
 
 = Review of Related Literature
 
+This chapter reviews three bodies of literature relevant to building a rule-based finite-state transducer G2P system for Meranaw. Section 2.1 covers finite-state transducer theory and the mathematical foundations for compiling phonological rules into transducers. Section 2.2 surveys existing G2P approaches, both rule-based and data-driven, and their application to Philippine languages. Section 2.3 examines the linguistic documentation of Meranaw phonology and orthography, including the phonological rules that a G2P system must encode. Section 2.4 synthesizes these three themes to identify the gap this study addresses.
+
 == Finite-State Transducers in Language Processing
 
 A finite-state transducer (FST) reads a string of symbols and writes another string of symbols at the same time @mohri_finite-state_1997. It does so through a network of states connected by transitions. Each transition has an input label (the symbol it reads) and an output label (the symbol it writes). The mapping that a transducer defines between an input language and an output language is called a regular relation. "Regular" means the mapping can be computed by a machine with a fixed amount of memory: the transducer tracks only which state it is in, without needing to remember an unbounded amount of past input.
@@ -128,9 +130,7 @@ The Lobel and Riwarung orthography for Meranaw was deliberately designed to be s
 
 Detailed linguistic descriptions of Meranaw phonology exist. The phoneme inventory has been documented. The heavy consonant contrast has been identified and analyzed. The orthography has been described in multiple sources. The phonotactic rules governing glottal stop resolution and hiatus have been stated in prose. But all of this knowledge exists in the form of published papers, written for human readers. No computational representation of these rules exists. A linguist can read #cite(<lobel_maranao_2011>, form: "author") and understand that â at the end of a word represents /aʔ/. A computer cannot. The gap is not in what is known about Meranaw. The gap is that none of this knowledge has been translated into a form that a machine can execute.
 
-== Synthesis and Conceptual Framework
-
-=== How the Literature Converges
+== Synthesis
 
 The three bodies of literature reviewed in this chapter point toward a single approach. Finite-state transducer theory provides a mathematical framework for encoding ordered, context-sensitive rewrite rules as composable, verifiable machines @kaplan_regular_1994 @karttunen_replace_1995. The FST software stack is mature and available: OpenFst supplies the core algorithms, and Pynini provides Python-level compilation functions that translate rule specifications into executable transducers @allauzen_openfst_2007 @gorman_pynini_2016.
 
@@ -139,15 +139,5 @@ Existing G2P systems demonstrate a spectrum of approaches. Rule-based systems li
 Meranaw itself has detailed linguistic documentation. The heavy consonant contrast, overlooked for a century, has been identified and analyzed @lobel_maranao_2009. The phoneme inventory, syllable structure, and phonotactic rules have been described @lobel_maranao_2011. The modern orthography, with its digraph system for heavy consonants, was designed by native writers to be phonologically transparent @lobel_maranao_2009 @aragon_grammar_2023. The rules that a G2P system must encode are digraph mappings, word-final glottal stop resolution, and hiatus glide epenthesis, all documented in prose.
 
 These three strands converge. The rules exist. The formalism exists. The software exists. What is missing is the act of connecting them: translating the prose descriptions of Meranaw phonotactics into explicit rewrite rules with defined left and right contexts, compiling those rules into an ordered FST pipeline using composition, and verifying the result against an expert-validated sample of the language.
-
-=== Theoretical Framework
-
-The theoretical framework of this study is finite-state transducer theory, specifically the result established by @kaplan_regular_1994 that ordered sets of context-sensitive rewrite rules define regular relations and can be compiled into finite-state transducers through composition. Regular relations are closed under composition, meaning that a pipeline of multiple FSTs composed in sequence is itself a single FST. This property is the mathematical basis for chaining the sequential phases of G2P: digraph mapping, glottal stop resolution, and hiatus resolution. Each phase is a regular relation. The pipeline is a regular relation. The entire G2P mapping from Meranaw text to phonemic transcription is a regular relation.
-
-=== Conceptual Framework
-
-The conceptual framework describes how the theoretical framework is applied to the specific problem. The linguistic knowledge of Meranaw, including the phoneme inventory, the heavy consonant contrast, the digraph system, the glottal stop rule, and the hiatus rules, is formalized as explicit rewrite rules with defined left and right contexts. These rules are compiled into individual finite-state transducers using `cdrewrite`. The transducers are composed in the order specified by the pipeline: digraph mapping first, then glottal resolution, then hiatus resolution. The resulting composed transducer takes a Meranaw word as input and produces its phonemic transcription as output.
-
-Two properties of this pipeline follow from the theoretical framework. First, the output is deterministic: for any given input, the composed transducer produces a fixed output. This makes the system testable. The output can be compared against an expert-validated reference, and any difference can be traced to a specific rule or a specific phase. Second, the pipeline is extensible. Because the rules are declared in linguist-friendly YAML and TSV files separate from the engine code, a linguist can add a new rule, reorder the phases, or toggle a rule's activity without modifying the Python source. The engine reads the rules, compiles them, and composes them. The linguistic knowledge and the computational machinery are separate concerns.
 
 #bibliography-guard()
