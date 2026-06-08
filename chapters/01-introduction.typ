@@ -20,7 +20,7 @@ However, the mapping from written symbol to sound symbol is not the same across 
       // The Uneven Distribution of Language Technology
 G2P infrastructure is common in high-resource languages, like English, which occupies the most on the Internet, in published books, and through digital tools like spell checkers, dictionaries, and grammar checkers. For low-resource language, it is the opposite where there is minimal to no digital infrastructure. They are spoken by smaller populations. Over 98% of languages are low-resource languages. Hence, the Digital Language Divide.
 
-When a language community lacks a G2P system, several technologies are locked out, like voice assistants, reading tools for the visually impaired, pronunciation learning applications, and automatic transcription of oral histories.
+When a community lacks a G2P system, several technologies are locked out, like voice assistants, reading tools for the visually impaired, automatic transcription of oral histories.
 
 // Local / Philippine Context
 
