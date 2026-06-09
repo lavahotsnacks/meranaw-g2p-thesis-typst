@@ -8,9 +8,11 @@
 
 = Results and Discussion
 
+This chapter presents the quantitative results, error analysis, rule coverage statistics, and trace walkthroughs, then discusses the findings against the research objectives and the literature.
+
 == Evaluation Overview
 
-The G2P pipeline was evaluated against a 200-word gold standard with expert-validated transcriptions, as described in Chapter 3. The sample was drawn through stratified bigram-frequency sampling from a cleaned Meranaw lexicon of approximately 4,700 entries. Each word was transcribed by the pipeline and reviewed by the Head of the Meranaw Orthography Team at Mindanao State University. The expert either accepted the prediction as correct or provided a corrected transcription with notes.
+The G2P pipeline was evaluated against a 200-word gold standard as described in Chapter 3. Each word was transcribed by the pipeline and reviewed by the Head of the Meranaw Orthography Team at Mindanao State University, who either accepted the prediction or provided a corrected transcription with notes.
 
 == Quantitative Results
 
@@ -95,7 +97,7 @@ Three entries received corrections where the input was valid but the output diff
   ),
 )
 
-For _philian_, the hiatus rule inserted a glide /y/ between _i_ and _a_, but the expert does not expect glide insertion in this environment. For _ripolyo_, the opposite occurred: the hiatus rule did not insert a glide where the expert expects one before the final /o/. For _shosorot_, the initial fricative reflects an orthographic convention mismatch between the source dataset and the modern orthography; the expert maps the initial sound to /z/.
+For _philian_, the hiatus rule inserted a glide /y/ between _i_ and _a_, but the expert considers glide insertion incorrect in this environment. For _ripolyo_, the opposite occurred: the hiatus rule did not insert a glide where the expert expects one before the final /o/. For _shosorot_, the initial fricative reflects an orthographic convention mismatch between the source dataset and the modern orthography; the expert maps the initial sound to /z/.
 
 === Uncertain and Non-lexical Entries
 
@@ -127,7 +129,7 @@ The schwa mapping is the most active rule, triggered on nearly half of the sampl
 
 === Phoneme and Glottal Coverage
 
-Of the 24 Meranaw phonemes, 23 appear in the sample. The glottal stop /ʔ/ is absent from the main sample but was verified through standalone testing. The glottal resolution rules were not tested because the source dataset omits circumflex vowels. Five attested words from Lobel and Riwarung (2011) were transcribed independently:
+Of the 24 Meranaw phonemes, 23 appear in the sample. The glottal stop /ʔ/ is absent from the main sample because the source dataset omits circumflex vowels. To verify the glottal rules independently, five attested words from Lobel and Riwarung (2011) were transcribed:
 
 #figure(
   caption: [Standalone glottal verification.],
@@ -197,31 +199,37 @@ For _thaloan_, the digraph mapping (th → t') completes before hiatus resolutio
 
 === Achievement of Research Objectives
 
-The four specific objectives established in Chapter 1 are addressed by the evidence. The phonological rules were identified from published linguistic descriptions (Objective 1), formalized into rewrite notation (Objective 2), compiled into a finite-state transducer pipeline with verified composition order (Objective 3), and evaluated against a 200-word expert-validated gold standard achieving 90.7 percent adjusted accuracy (Objective 4).
+The four specific objectives from Chapter 1 are addressed by the evidence. The phonological rules were identified from published descriptions (Objective 1), formalized into rewrite notation (Objective 2), compiled into a verified FST pipeline (Objective 3), and evaluated at 90.7 percent adjusted accuracy against a 200-word expert-validated gold standard (Objective 4).
 
 === Interpretation
 
-The 87.5 percent overall accuracy (90.7 percent adjusted) shows the rules work correctly, it does not mean the system is overfitted. In a rule-based FST, high accuracy means the rules were encoded correctly, the ordering is valid, and the compilation is sound. In systems that learn from data, a high score can mean they memorized the training data instead of learning the rules. The difference is discussed in the FST literature @mohri_finite-state_1997 and follows from how FSTs work: composing transducers always produces another transducer, so a correctly composed pipeline produces correct output for every input.
+The 87.5 percent overall accuracy (90.7 percent adjusted) reflects correct rule encoding and valid composition ordering. High accuracy in a rule-based FST does not indicate overfitting; it indicates that the rules, their contexts, and their ordering are correct. In systems that learn from data, a high score can mean the model memorized training examples instead of learning the underlying mapping. The distinction follows from how FSTs work: composing transducers always produces another transducer @mohri_finite-state_1997, so a correctly composed pipeline produces correct output for every input it is designed to handle.
 
-The error profile supports this. Of 25 annotated entries, 9 are a previously undocumented phonological process, 7 are data quality issues, and only 3 are possible rule refinements. This few errors matches what you would expect from a system that correctly models what linguists have described.
+The error profile supports this. Of 25 annotated entries, 9 are a previously undocumented phonological process, 7 are data quality issues, and only 3 are possible rule refinements. An error profile this narrow is consistent with a system that correctly models the documented rules.
 
 Three forms of evidence support the same conclusion. The quantitative results (WER of 12.5 percent, adjusted WER of 9.3 percent) directly measure performance against expert judgment. The per-category error breakdown reveals that pipeline errors are few and specific. The trace walkthroughs demonstrate that rule ordering is mathematically enforced and produces correct intermediate forms. Each form of evidence points to the same finding: the pipeline correctly implements the phonological rules it was designed to encode.
 
 === Connection to Literature
 
-The results confirm @kaplan_regular_1994: ordered phonological rewrite rules define regular relations computable by FSTs. The high accuracy of digraph mappings confirms the orthography as shallow @lobel_maranao_2009. Errors trace to data quality or undocumented processes, not orthographic ambiguity.
+The high digraph mapping accuracy confirms that the orthography @lobel_maranao_2009 is phonologically shallow: the mapping from spelling to sound is regular and rule-governed. The schwa mapping fired on nearly half of all sampled words, consistent with the schwa's central role in Meranaw word-building as described by @lobel_maranao_2011 and @lobel_philippine_2013.
 
-The diphthong finding shows why having an expert check the results matters. Word-final diphthong resolution is not described in published literature but was consistently identified by the expert across nine words. The evaluation protocol surfaced new knowledge about Meranaw phonology by turning the rules into a testable system.
+The nine diphthong cases show the value of expert evaluation. Word-final diphthong resolution is not described in the published literature but was consistently identified by the expert across nine words. The evaluation surfaced a phonological process that linguistic documentation had not captured. Encoding this finding requires adding three context-sensitive rewrite rules to the pipeline with no architectural changes.
 
-Prior Philippine G2P work by @aquino_g2p_2019 achieved 91 to 94 percent accuracy for Tagalog, Cebuano, and Hiligaynon using a data-driven approach with training corpora. This study achieved comparable adjusted accuracy (90.7 percent) with zero training data, confirming that rule-based FST systems are viable for languages with documented phonology.
+The overall error profile supports the claim of @kaplan_regular_1994, extended by @karttunen_replace_1995: ordered rewrite rules define regular relations that can be compiled into a single FST and verified by composition. The 25 annotated entries cluster around data quality and undocumented rules, not rule encoding or composition errors. This is what verification predicts: when the rules are correct, the dominant error sources are external to the system.
+
+Data-driven G2P for low-resource languages typically requires training data that Meranaw lacks. @novak_wfst-based_2012 reported 66 to 83 percent word accuracy for English with a full pronunciation dictionary. @hammond_low-resource_2023 found that with 100 training examples, word error rates remained above 79 percent even with transfer learning. The 90.7 percent adjusted accuracy achieved here with zero training data shows that for languages with documented phonology, a rule-based FST approach is not merely a fallback for when training data is unavailable; it is the appropriate first choice.
+
+Prior Philippine G2P work by @aquino_g2p_2019 achieved 91 to 94 percent accuracy for Tagalog, Cebuano, and Hiligaynon using a data-driven approach with training corpora and ASR-aided refinement. The comparable result achieved here with a rule-based approach and no training data confirms that the two approaches converge on similar accuracy when the orthography is shallow and the rules are well-documented.
 
 === Limitations
 
-The evaluation is bounded by the source dataset. The dataset uses a practical orthography that differs from the Lobel and Riwarung standard, with circumflex vowels largely absent and conventions that do not consistently match the modern orthography. The dataset also contained questionable entries that were purged during cleaning. The 200-word sample is representative under the sampling methodology but not exhaustive, inheriting these limitations of the source dataset. Because the dataset omits circumflex vowels, the glottal resolution rules could not be tested during the main evaluation. The standalone test confirmed these rules function correctly.
+Three limitations affect the interpretation of these results.
 
-The pipeline's branching capability was not evaluated. Optional rules are supported by the architecture but were disabled or not tested in this evaluation. The infrastructure exists but awaits activation.
+First, the glottal resolution rules could not be tested during the main evaluation because the source dataset omits circumflex vowels. The standalone test with five attested words confirmed these rules function correctly, but this is not a population-level validation.
 
-The diphthong resolution process was identified through expert feedback after evaluation, not anticipated during pipeline design. Its absence from the published literature meant it could not have been encoded at the outset. Encoding this process would require no architectural changes to the pipeline, only the addition of YAML rules.
+Second, the pipeline supports optional rules that produce multiple pronunciation branches, but no words in the sample triggered this behavior. The branching infrastructure was not evaluated.
+
+Third, the diphthong resolution process was identified through expert feedback after evaluation, not anticipated during pipeline design. Its absence from published literature meant it could not have been encoded at the outset. Encoding this process requires only the addition of YAML rules with no architectural changes.
 
 #bibliography-guard()
 
