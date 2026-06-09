@@ -10,7 +10,7 @@
 
 == Evaluation Overview
 
-The G2P pipeline was evaluated against a 200-word gold standard with expert-validated transcriptions, as described in Chapter 3. The sample was drawn through stratified bigram-frequency sampling from a cleaned Meranaw lexicon of approximately 4,700 entries. Each word was transcribed by the pipeline and reviewed by the Head of the Meranaw Orthography Team at Mindanao State University. The expert either accepted the prediction as correct or provided a corrected transcription with notes. Five categories of annotations were defined to structure the analysis: orthographic source errors, previously undocumented rules, system rule corrections, uncertain entries, and non-lexical entries.
+The G2P pipeline was evaluated against a 200-word gold standard with expert-validated transcriptions, as described in Chapter 3. The sample was drawn through stratified bigram-frequency sampling from a cleaned Meranaw lexicon of approximately 4,700 entries. Each word was transcribed by the pipeline and reviewed by the Head of the Meranaw Orthography Team at Mindanao State University. The expert either accepted the prediction as correct or provided a corrected transcription with notes.
 
 == Quantitative Results
 
@@ -35,16 +35,14 @@ Seven entries were flagged as orthographic source errors, where the input word i
   ),
 )
 
-The 25 annotated entries fall into the five categories listed. The following section examines each category.
-
 == Error Analysis
 
 === Orthographic Source Errors
 
-Seven words had orthographic errors in the source dataset. The pipeline transcribed the form it received; the error is in the input.
+Seven words were misspelled in the source dataset; the pipeline correctly transcribed the form it received.
 
 #figure(
-  caption: [Orthographic source errors. The given form was misspelled in the dataset; the system correctly transcribed the input it received.],
+  caption: [Orthographic source errors.],
   table(
     columns: (auto, auto, auto),
     [*Given form*], [*Predicted*], [*Expert correction*],
@@ -61,10 +59,10 @@ Seven words had orthographic errors in the source dataset. The pipeline transcri
 
 === Previously Undocumented Rules
 
-Nine words exhibited a phonological process not described in the published literature: word-final diphthong resolution. In these words, the orthographic sequences -ao, -ai, and -oi at the word end resolve phonemically to /aw/, /ay/, and /oy/ respectively. The pipeline passes these sequences unchanged because no rule encodes this process.
+Nine words exhibited word-final diphthong resolution, a phonological process not described in published literature. The orthographic sequences -ao, -ai, and -oi resolve to /aw/, /ay/, and /oy/ respectively. No pipeline rule encodes this process.
 
 #figure(
-  caption: [Words exhibiting previously undocumented word-final diphthong resolution. The expert provided corrected transcriptions showing -ai → -ay, -ao → -aw, and -oi → -oy.],
+  caption: [Previously undocumented word-final diphthong resolution.],
   table(
     columns: (auto, auto, auto, auto),
     [*Orthography*], [*Predicted*], [*Correct IPA*], [*Diphthong*],
@@ -83,7 +81,7 @@ Nine words exhibited a phonological process not described in the published liter
 
 === System Rule Corrections
 
-Three entries received an explicit correction where the input was lexically valid but the pipeline output differed from the expert's expected transcription. These entries indicate areas where the encoded rules may require refinement.
+Three entries received corrections where the input was valid but the output differed from the expert's expectation.
 
 #figure(
   caption: [Entries where the system output was explicitly corrected by the expert. The input orthography was lexically valid.],
@@ -101,13 +99,11 @@ For _philian_, the hiatus rule inserted a glide /y/ between _i_ and _a_, but the
 
 === Uncertain and Non-lexical Entries
 
-Five entries were flagged as uncertain, with the expert noting that the orthography, the definition, or both could not be reliably confirmed. One entry (_indingir_) was identified as a name or title rather than a lexical Meranaw word. The pipeline output was accepted as correct for the given input in all six cases.
+Five entries were flagged as uncertain and one as non-lexical. All six were accepted as correct by the expert.
 
 == Rule Coverage
 
 === Firing Statistics
-
-Each word in the 200-word sample was processed through the pipeline with trace infrastructure enabled, recording which rule files fired and which specific rules triggered. The table below shows the percentage of words on which each rule triggered.
 
 #figure(
   caption: [Rule firing frequency across the 200-word gold standard. The schwa mapping (e → ə) is the most frequently triggered rule, firing on approximately 45 percent of words. The glottal resolution rules were tested separately because the sample contained no circumflex vowels.],
@@ -129,16 +125,12 @@ Each word in the 200-word sample was processed through the pipeline with trace i
 
 The schwa mapping is the most active rule, triggered on nearly half of the sampled words. This is consistent with the schwa's pervasive role in Meranaw affixation patterns as documented by Lobel and Riwarung (2011). The heavy consonant digraphs fire at rates proportional to their frequency in the lexicon. All three hiatus glide insertion rules are exercised, though on fewer words than the digraph mappings.
 
-=== Phoneme Coverage
+=== Phoneme and Glottal Coverage
 
-Of the 24 Meranaw phonemes defined in the language configuration, 23 appear in the predicted transcriptions of the 200-word sample. The glottal stop /ʔ/ is the only phoneme absent from the main sample. It was tested through the standalone glottal verification described below, bringing full coverage to all 24 phonemes.
-
-=== Glottal Standalone Verification
-
-The word-final glottal resolution rules were not exercised by any word in the 200-word sample because the source dataset uses a practical orthography that omits circumflex vowels. To verify the rules independently, five attested Meranaw words with circumflex vowels were drawn from Lobel and Riwarung (2011) and transcribed by the pipeline:
+Of the 24 Meranaw phonemes, 23 appear in the sample. The glottal stop /ʔ/ is absent from the main sample but was verified through standalone testing. The glottal resolution rules were not exercised because the source dataset omits circumflex vowels. Five attested words from Lobel and Riwarung (2011) were transcribed independently:
 
 #figure(
-  caption: [Standalone glottal rule verification using attested circumflex words from Lobel and Riwarung (2011). All five transcriptions are correct.],
+  caption: [Standalone glottal verification.],
   table(
     columns: (auto, auto),
     [*Word*], [*Transcription*],
@@ -151,15 +143,11 @@ The word-final glottal resolution rules were not exercised by any word in the 20
   ),
 )
 
-All five words produced correct transcriptions, confirming the glottal phase functions correctly.
-
-=== Coverage Gaps
-
-Two aspects of the pipeline were not evaluated. The pipeline supports branching through optional rules, where a rule marked optional produces both applied and unapplied paths through the transducer. No word in the 200-word sample triggered optional behavior; all words produced exactly one transcription path. The branching infrastructure was not exercised in this sample.
+All five words produced correct transcriptions. The pipeline supports branching via optional rules, but no words triggered this behavior; the branching infrastructure was not exercised.
 
 == Trace Walkthrough
 
-The tracing infrastructure records each intermediate form as a word passes through successive pipeline phases. The table below shows selected words that exercised multiple phases, demonstrating correct rule ordering.
+Selected multi-phase examples demonstrating correct rule ordering:
 
 #figure(
   caption: [Multi-phase trace examples. Each row shows the original input, the intermediate forms after each phase fires, and the rules that triggered.],
@@ -209,7 +197,7 @@ For _thaloan_, the digraph mapping (th → t') completes before hiatus resolutio
 
 === Achievement of Research Objectives
 
-The four specific objectives established in Chapter 1 are addressed by the evidence collected. The phonological rules of Meranaw were identified from published linguistic descriptions (Objective 1). These rules were formalized into precise rewrite notation with explicit contexts and compiled into a finite-state transducer pipeline (Objective 2). Each rule was implemented within the pipeline as either a context-free mapping or a context-sensitive rewrite, and the composition order was verified through multi-phase trace examples (Objective 3). The system was evaluated against a 200-word expert-validated gold standard, achieving an adjusted accuracy of 90.7 percent on lexically valid input (Objective 4).
+The four specific objectives established in Chapter 1 are addressed by the evidence. The phonological rules were identified from published linguistic descriptions (Objective 1), formalized into rewrite notation (Objective 2), compiled into a finite-state transducer pipeline with verified composition order (Objective 3), and evaluated against a 200-word expert-validated gold standard achieving 90.7 percent adjusted accuracy (Objective 4).
 
 === Interpretation
 
@@ -221,13 +209,11 @@ Three forms of evidence support the same conclusion. The quantitative results (W
 
 === Connection to Literature
 
-The results confirm the claim by @kaplan_regular_1994 that ordered phonological rewrite rules define regular relations. The Meranaw rules were successfully compiled into finite-state transducers using the cdrewrite operator, and their composition produced a single machine whose correctness was verified against expert judgment. This provides empirical confirmation of the mathematical framework established in the literature.
-
-The results also support the characterization of Meranaw's orthography as phonologically transparent @lobel_maranao_2009. The high accuracy of context-free digraph mappings (ph, th, kh, ng, e, z all correct on every tested instance) confirms that the modern orthography, when used as intended, provides a clean mapping from grapheme to phoneme. The errors that did occur trace to data quality issues or undocumented processes, not to orthographic ambiguity.
+The results confirm @kaplan_regular_1994: ordered phonological rewrite rules define regular relations computable by FSTs. The high accuracy of digraph mappings confirms the orthography as phonologically transparent @lobel_maranao_2009. Errors trace to data quality or undocumented processes, not orthographic ambiguity.
 
 The diphthong finding demonstrates the value of expert-in-the-loop validation. Word-final diphthong resolution is not described in the published phonological literature but was consistently identified by the expert across nine words. This finding emerged from the evaluation protocol and represents new knowledge about Meranaw phonology that was surfaced through computational formalization.
 
-Prior work on Philippine G2P by @aquino_g2p_2019 achieved 91 to 94 percent accuracy for Tagalog, Cebuano, and Hiligaynon using a data-driven approach with existing training corpora. This study achieved comparable adjusted accuracy (90.7 percent) using a rule-based approach with zero training data, relying solely on published phonological descriptions. The comparable performance from a different computational paradigm supports the methodological choice established in Chapter 3: for a language with documented phonology but no training data, rule-based FST systems are a viable approach.
+Prior Philippine G2P work by @aquino_g2p_2019 achieved 91 to 94 percent accuracy for Tagalog, Cebuano, and Hiligaynon using a data-driven approach with training corpora. This study achieved comparable adjusted accuracy (90.7 percent) with zero training data, confirming that rule-based FST systems are viable for languages with documented phonology.
 
 === Limitations
 
