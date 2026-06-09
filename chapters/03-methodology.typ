@@ -261,9 +261,7 @@ compared against expected pronunciations from the source.
 
 === Coverage Notes
 
-The "z" to /s'/ mapping was not exercised (no sampled word contained
-"z"), though it is mechanically identical to the five tested digraph
-mappings. The pipeline supports branching via optional rules, but no
+The "z" to /s'/ mapping was exercised on one word in the sample. The pipeline supports branching via optional rules, but no
 words in the sample produced multiple paths; this infrastructure
 remained unevaluated.
 
