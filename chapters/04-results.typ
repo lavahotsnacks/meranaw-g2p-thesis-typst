@@ -14,9 +14,9 @@ The G2P pipeline was evaluated against a 200-word gold standard with expert-vali
 
 == Quantitative Results
 
-The pipeline produced a correct transcription for 175 of the 200 words, yielding an overall word-level exact match accuracy of 87.5 percent. This corresponds to a word error rate (WER) of 12.5 percent @gorman_sigmorphon_2020.
+The pipeline produced a correct transcription for 175 of the 200 words, an overall word-level accuracy of 87.5 percent (WER 12.5 percent) @gorman_sigmorphon_2020.
 
-Seven entries were flagged as orthographic source errors, where the input word in the dataset was misspelled and the system correctly transcribed the form it received. Excluding these entries gives an adjusted accuracy of 90.7 percent (175 out of 193 words, WER 9.3 percent), which isolates system performance from data quality issues.
+Seven entries were marked as orthographic source errors: the input word was misspelled and the system produced the right output for the given input. Excluding these gives an adjusted accuracy of 90.7 percent (175 of 193 words, WER 9.3 percent), which separates system performance from data quality issues.
 
 #figure(
   caption: [Evaluation results by annotation category for the 200-word gold standard.],
@@ -39,7 +39,7 @@ Seven entries were flagged as orthographic source errors, where the input word i
 
 === Orthographic Source Errors
 
-Seven words were misspelled in the source dataset; the pipeline correctly transcribed the form it received.
+Seven words were misspelled in the source dataset; the pipeline produced the right output for the given input.
 
 #figure(
   caption: [Orthographic source errors.],
@@ -59,7 +59,7 @@ Seven words were misspelled in the source dataset; the pipeline correctly transc
 
 === Previously Undocumented Rules
 
-Nine words exhibited word-final diphthong resolution, a phonological process not described in published literature. The orthographic sequences -ao, -ai, and -oi resolve to /aw/, /ay/, and /oy/ respectively. No pipeline rule encodes this process.
+Nine words showed word-final diphthong resolution, a phonological process not described in published literature. The orthographic sequences -ao, -ai, and -oi resolve to /aw/, /ay/, and /oy/ respectively. No pipeline rule encodes this process.
 
 #figure(
   caption: [Previously undocumented word-final diphthong resolution.],
@@ -84,7 +84,7 @@ Nine words exhibited word-final diphthong resolution, a phonological process not
 Three entries received corrections where the input was valid but the output differed from the expert's expectation.
 
 #figure(
-  caption: [Entries where the system output was explicitly corrected by the expert. The input orthography was lexically valid.],
+  caption: [System rule corrections.],
   table(
     columns: (auto, auto, auto),
     [*Orthography*], [*Predicted*], [*Correct IPA*],
@@ -99,7 +99,7 @@ For _philian_, the hiatus rule inserted a glide /y/ between _i_ and _a_, but the
 
 === Uncertain and Non-lexical Entries
 
-Five entries were flagged as uncertain and one as non-lexical. All six were accepted as correct by the expert.
+Five entries were marked as uncertain and one as non-lexical. All six were accepted as correct by the expert.
 
 == Rule Coverage
 
@@ -123,11 +123,11 @@ Five entries were flagged as uncertain and one as non-lexical. All six were acce
   ),
 )
 
-The schwa mapping is the most active rule, triggered on nearly half of the sampled words. This is consistent with the schwa's pervasive role in Meranaw affixation patterns as documented by Lobel and Riwarung (2011). The heavy consonant digraphs fire at rates proportional to their frequency in the lexicon. All three hiatus glide insertion rules are exercised, though on fewer words than the digraph mappings.
+The schwa mapping is the most active rule, triggered on nearly half of the sampled words. This matches the schwa's frequent appearance in Meranaw word-building as documented by Lobel and Riwarung (2011). The heavy consonant digraphs fire at rates proportional to their frequency. All three glide insertion rules are tested, though on fewer words than the digraph mappings.
 
 === Phoneme and Glottal Coverage
 
-Of the 24 Meranaw phonemes, 23 appear in the sample. The glottal stop /ʔ/ is absent from the main sample but was verified through standalone testing. The glottal resolution rules were not exercised because the source dataset omits circumflex vowels. Five attested words from Lobel and Riwarung (2011) were transcribed independently:
+Of the 24 Meranaw phonemes, 23 appear in the sample. The glottal stop /ʔ/ is absent from the main sample but was verified through standalone testing. The glottal resolution rules were not tested because the source dataset omits circumflex vowels. Five attested words from Lobel and Riwarung (2011) were transcribed independently:
 
 #figure(
   caption: [Standalone glottal verification.],
@@ -143,7 +143,7 @@ Of the 24 Meranaw phonemes, 23 appear in the sample. The glottal stop /ʔ/ is ab
   ),
 )
 
-All five words produced correct transcriptions. The pipeline supports branching via optional rules, but no words triggered this behavior; the branching infrastructure was not exercised.
+All five words produced correct transcriptions. The pipeline supports branching via optional rules, but no words triggered this behavior; the branching infrastructure was not tested.
 
 == Trace Walkthrough
 
@@ -191,7 +191,7 @@ Selected multi-phase examples demonstrating correct rule ordering:
   ),
 )
 
-For _thaloan_, the digraph mapping (th → t') completes before hiatus resolution (o_a → owa). This is the correct order; if hiatus were applied first, the input "th" would not match any hiatus rule. The composition order defined in the pipeline manifest enforces this sequence mathematically. For _phakainengkaan_, three digraph rules and three schwa mappings fire within a single phase, demonstrating that multiple context-free rules can operate simultaneously on disjoint character positions.
+For _thaloan_, the digraph mapping (th → t') completes before hiatus resolution (o_a → owa). If hiatus were applied first, the input "th" would not match any hiatus rule. The pipeline order ensures the correct sequence every time. For _phakainengkaan_, three digraph rules and three schwa mappings fire within a single phase, showing that multiple context-free rules can run at once on different character positions.
 
 == Discussion
 
@@ -201,25 +201,25 @@ The four specific objectives established in Chapter 1 are addressed by the evide
 
 === Interpretation
 
-The 87.5 percent overall accuracy (90.7 percent adjusted) represents successful system verification, not statistical generalization. In a rule-based finite-state transducer, high accuracy means the rules are encoded correctly, the pipeline ordering is valid, and the compilation process is sound. This contrasts with statistical systems, where near-perfect accuracy can signal overfitting. The distinction is established in the finite-state literature @mohri_finite-state_1997 and is a direct consequence of the FST architecture: regular relations are closed under composition, so a correctly composed pipeline produces correct output for every input within the defined alphabet.
+The 87.5 percent overall accuracy (90.7 percent adjusted) shows the rules work correctly, it does not mean the system is overfitted. In a rule-based FST, high accuracy means the rules were encoded correctly, the ordering is valid, and the compilation is sound. In systems that learn from data, a high score can mean they memorized the training data instead of learning the rules. The difference is discussed in the FST literature @mohri_finite-state_1997 and follows from how FSTs work: composing transducers always produces another transducer, so a correctly composed pipeline produces correct output for every input.
 
-The error profile supports this interpretation. Of the 25 annotated entries, the largest single category (9 entries) is a previously undocumented phonological process, not a pipeline defect. Seven entries are data quality issues in the source dataset, not system errors. Only three entries represent genuine cases where a rule may need refinement. This narrow and concentrated error profile is consistent with a rule-based system that faithfully encodes known phonology.
+The error profile supports this. Of 25 annotated entries, 9 are a previously undocumented phonological process, 7 are data quality issues, and only 3 are possible rule refinements. This few errors matches what you would expect from a system that correctly models what linguists have described.
 
 Three forms of evidence support the same conclusion. The quantitative results (WER of 12.5 percent, adjusted WER of 9.3 percent) directly measure performance against expert judgment. The per-category error breakdown reveals that pipeline errors are few and specific. The trace walkthroughs demonstrate that rule ordering is mathematically enforced and produces correct intermediate forms. Each form of evidence points to the same finding: the pipeline correctly implements the phonological rules it was designed to encode.
 
 === Connection to Literature
 
-The results confirm @kaplan_regular_1994: ordered phonological rewrite rules define regular relations computable by FSTs. The high accuracy of digraph mappings confirms the orthography as phonologically transparent @lobel_maranao_2009. Errors trace to data quality or undocumented processes, not orthographic ambiguity.
+The results confirm @kaplan_regular_1994: ordered phonological rewrite rules define regular relations computable by FSTs. The high accuracy of digraph mappings confirms the orthography as shallow @lobel_maranao_2009. Errors trace to data quality or undocumented processes, not orthographic ambiguity.
 
-The diphthong finding demonstrates the value of expert-in-the-loop validation. Word-final diphthong resolution is not described in the published phonological literature but was consistently identified by the expert across nine words. This finding emerged from the evaluation protocol and represents new knowledge about Meranaw phonology that was surfaced through computational formalization.
+The diphthong finding shows why having an expert check the results matters. Word-final diphthong resolution is not described in published literature but was consistently identified by the expert across nine words. The evaluation protocol surfaced new knowledge about Meranaw phonology by turning the rules into a testable system.
 
 Prior Philippine G2P work by @aquino_g2p_2019 achieved 91 to 94 percent accuracy for Tagalog, Cebuano, and Hiligaynon using a data-driven approach with training corpora. This study achieved comparable adjusted accuracy (90.7 percent) with zero training data, confirming that rule-based FST systems are viable for languages with documented phonology.
 
 === Limitations
 
-The evaluation is bounded by the source dataset. The dataset uses a practical orthography that differs from the Lobel and Riwarung standard, with circumflex vowels largely absent and conventions that do not consistently match the modern orthography. The dataset also contained questionable entries that were purged during cleaning. The 200-word sample is representative under the sampling methodology but not exhaustive, inheriting these limitations of the source dataset. Because the dataset omits circumflex vowels, the glottal resolution rules could not be exercised during the main evaluation. The standalone test confirmed these rules function correctly.
+The evaluation is bounded by the source dataset. The dataset uses a practical orthography that differs from the Lobel and Riwarung standard, with circumflex vowels largely absent and conventions that do not consistently match the modern orthography. The dataset also contained questionable entries that were purged during cleaning. The 200-word sample is representative under the sampling methodology but not exhaustive, inheriting these limitations of the source dataset. Because the dataset omits circumflex vowels, the glottal resolution rules could not be tested during the main evaluation. The standalone test confirmed these rules function correctly.
 
-The pipeline's branching capability was not evaluated. Optional rules are supported by the architecture but were disabled or not exercised in this evaluation. The infrastructure exists but awaits activation.
+The pipeline's branching capability was not evaluated. Optional rules are supported by the architecture but were disabled or not tested in this evaluation. The infrastructure exists but awaits activation.
 
 The diphthong resolution process was identified through expert feedback after evaluation, not anticipated during pipeline design. Its absence from the published literature meant it could not have been encoded at the outset. Encoding this process would require no architectural changes to the pipeline, only the addition of YAML rules.
 
