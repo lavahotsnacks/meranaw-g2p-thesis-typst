@@ -12,7 +12,9 @@
 
 This study uses a developmental-evaluative design: a computational
 artifact is built and evaluated against an expert-validated gold
-standard. Three methodological decisions require justification.
+standard. The methodology was designed so that another researcher with
+access to the same published literature could reproduce the system.
+Three methodological decisions require justification.
 
 *Why rules over machine learning.* Data-driven G2P needs thousands of
 word-pronunciation training pairs @bisani_joint-sequence_2008
@@ -84,6 +86,8 @@ are written as two-column tab-separated files; context-sensitive rules
 are written as YAML files with fields for input, output, left context,
 right context, and mode. This separation lets a linguist add, reorder,
 or disable rules by editing text files with no engine code changes.
+The pipeline records which rules fired and what intermediate forms
+were produced, making every output auditable.
 
 Two properties follow. The output is deterministic, making the system
 testable: each input produces a fixed output comparable to a reference.
