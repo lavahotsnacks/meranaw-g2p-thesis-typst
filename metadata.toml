@@ -2,7 +2,7 @@
 title = "A Rule-Based Grapheme-to-Phoneme Conversion System for Meranaw Using a Finite-State Transducer"
 cover_style = "4" # 1, 2, 3, 4
 style_guide = "apa" # apa, ieee, chicago
-label = "An Undergraduate Thesis Proposal"
+label = "An Undergraduate Thesis"
 title_mode = "lines" # single, lines
 title_lines = [
   "A Rule-Based Grapheme-to-Phoneme",
