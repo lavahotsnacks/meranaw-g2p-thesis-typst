@@ -356,17 +356,16 @@ data, rule-based FST systems are a viable approach.
 
 === Limitations
 
-The evaluation is bounded to 200 words. While the stratified sampling
-methodology ensures orthographic diversity, the sample is not
-exhaustive. A larger sample or a lexicon-scale evaluation would provide
-more comprehensive coverage.
-
-The source dataset's practical orthography constrained the evaluation.
-Circumflex vowels are absent from the sample, preventing the glottal
-resolution rules from being exercised during the main evaluation.
-Although the standalone test confirmed these rules function correctly,
-their verification was conducted outside the primary evaluation
-framework.
+The evaluation is bounded by the source dataset. The dataset uses a
+practical orthography that differs from the Lobel and Riwarung standard,
+with circumflex vowels largely absent and conventions that do not
+consistently match the modern orthography. The dataset also contained
+questionable entries that were purged during cleaning. The 200-word
+sample is representative under the sampling methodology but not
+exhaustive, inheriting these limitations of the source dataset. Because
+the dataset omits circumflex vowels, the glottal resolution rules could
+not be exercised during the main evaluation. The standalone test
+confirmed these rules function correctly.
 
 The pipeline's branching capability was not evaluated. Optional rules
 are supported by the architecture but were disabled or not exercised in

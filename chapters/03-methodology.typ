@@ -140,8 +140,9 @@ details are in the appendix.
 
 The source dataset uses a practical orthography differing from the
 Lobel and Riwarung standard. Circumflex vowels (â, ê, î, ô) are largely
-absent, and some conventions (e.g., "sh" where the modern orthography
-uses "s" or "z") differ.
+absent and some conventions differ. The dataset also contained
+questionable entries which were purged during cleaning. The evaluation
+sample inherited these limitations of the source dataset.
 
 === Expert Validator
 
@@ -241,7 +242,9 @@ words respectively, totaling 200, with a fixed random seed of 42 for
 reproducibility. This method optimizes for orthographic coverage across
 the character-pair frequency spectrum but does not guarantee every
 phonological rule is exercised. Orthographic coverage was prioritized
-because the system operates on surface orthographic forms.
+because the system operates on surface orthographic forms. The sample
+is representative under the sampling methodology but not exhaustive,
+as it is bounded by what the source dataset contained.
 
 === Expert Validation Protocol
 
