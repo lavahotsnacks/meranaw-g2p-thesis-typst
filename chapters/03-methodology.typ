@@ -281,7 +281,10 @@ rather than phoneme-level alignments.
 === Error Categorization
 
 Expert annotations were classified into five categories, applied
-during evaluation rather than anticipated at design:
+during evaluation rather than anticipated at design. This approach
+follows the principle established by @gorman_sigmorphon_2020 that G2P
+evaluation should categorize errors by their source to distinguish
+system failures from data quality issues:
 
 *Category 1: Orthographic source errors.* The orthographic form was
 misspelled in the dataset. The system transcribed the input it received
