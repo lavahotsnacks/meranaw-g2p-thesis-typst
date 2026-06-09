@@ -11,16 +11,16 @@
 == Research Design
 
 This study uses a developmental-evaluative design: a computational
-artifact is built and then evaluated against an expert-validated gold
+artifact is built and evaluated against an expert-validated gold
 standard. Three methodological decisions require justification.
 
-*Why rules over machine learning.* Data-driven G2P approaches need
-thousands of word-pronunciation training pairs
-@bisani_joint-sequence_2008 @gorman_sigmorphon_2020. Meranaw has none.
-A rule-based approach needs only a published phonological description,
-which exists in the work of Lobel and Riwarung (2009, 2011) and Lobel
-(2013). For languages without training data, rule-based FST systems
-are the standard @mortensen_epitran_2018.
+*Why rules over machine learning.* Data-driven G2P needs thousands of
+word-pronunciation training pairs @bisani_joint-sequence_2008
+@gorman_sigmorphon_2020. Meranaw has none. A rule-based approach needs
+only a published phonological description, which exists in the work of
+Lobel and Riwarung (2009, 2011) and Lobel (2013). For languages without
+training data, rule-based FST systems are the standard
+@mortensen_epitran_2018.
 
 *Why finite-state transducers over string replacement.* Procedural
 string replacement processes each rule as an independent pass over the
@@ -33,33 +33,30 @@ conversion with no code changes; and runtime depends only on input
 length, not on the number of rules.
 
 *Why Pynini.* Pynini @gorman_pynini_2016 wraps OpenFST
-@allauzen_openfst_2007 and provides three things every rule-based G2P
-system needs: context-dependent rewrite rule compilation (cdrewrite),
-construction of the universal alphabet and its closure, and automated
-transducer optimization. The cdrewrite mechanism implements the replace
-operator of @karttunen_replace_1995. Building this from scratch is a
-separate research project. Pynini provides the low-level primitives;
-this study contributes the layers above: the declarative rule format,
-the compiler orchestrator, the pipeline composer, and the tracing
-infrastructure.
+@allauzen_openfst_2007 and provides context-dependent rewrite rule
+compilation (cdrewrite), universal alphabet construction, and automated
+optimization. The cdrewrite mechanism implements the replace operator
+of @karttunen_replace_1995. Building this from scratch is a separate
+project. Pynini provides the low-level primitives; this study provides
+the declarative rule format, compiler orchestrator, pipeline composer,
+and tracing infrastructure.
 
 == System Architecture
 
 The system maps a Meranaw word in the Lobel and Riwarung orthography
-to an IPA phoneme string. The input alphabet includes all orthographic
-characters: the 26 lowercase letters, uppercase variants, the
-apostrophe, and the four circumflex vowels. The output alphabet
-contains the 22 Meranaw phonemes documented by Lobel and Riwarung
-(2011). Together with two boundary markers (\[BOS\] for word-beginning
-and \[EOS\] for word-end), these form the universal alphabet. Boundary
-markers let rules reference word boundaries in their context
+to an IPA phoneme string. The input alphabet covers all orthographic
+characters: 26 lowercase letters, uppercase variants, the apostrophe,
+and four circumflex vowels. The output alphabet covers the 24 Meranaw
+phonemes documented by Lobel and Riwarung (2011). Together with two
+boundary markers (\[BOS\] and \[EOS\]), these form the universal
+alphabet, letting rules reference word boundaries in context
 specifications.
 
-The conversion runs through five phases in sequence: case folding,
-digraph mapping, glottal resolution, hiatus resolution, and exception
-lookup. Each phase is compiled into a finite-state transducer, then
-all five are composed into a single machine that behaves as if the
-phases ran sequentially but executes in one pass.
+The conversion runs through five phases: case folding, digraph mapping,
+glottal resolution, hiatus resolution, and exception lookup. Each phase
+is compiled into a finite-state transducer; all five are composed into
+a single machine that behaves as if the phases ran sequentially but
+executes in one pass.
 
 Compilation uses the context-dependent rewrite compiler (cdrewrite).
 A rewrite rule takes the form "change X to Y when X appears between a
@@ -86,14 +83,12 @@ Rules are stored separately from engine code. Context-free mappings
 are written as two-column tab-separated files; context-sensitive rules
 are written as YAML files with fields for input, output, left context,
 right context, and mode. This separation lets a linguist add, reorder,
-or disable rules by editing text files. No engine code changes are
-required.
+or disable rules by editing text files with no engine code changes.
 
-Two properties follow. First, the output is deterministic: each input
-produces a fixed output, making the system testable against a reference.
-Second, the pipeline is extensible: rules can be added as more is
-learned about Meranaw phonology without modifying the compilation
-engine.
+Two properties follow. The output is deterministic, making the system
+testable: each input produces a fixed output comparable to a reference.
+The pipeline is extensible; rules can be added as more is learned about
+Meranaw phonology without modifying the compilation engine.
 
 == Materials
 
@@ -119,9 +114,8 @@ provided under a non-disclosure agreement by a faculty member of the
 College of Information and Computing Sciences at Mindanao State
 University. The original source is a Meranaw-English dictionary by a
 Maranao author. The dataset contains only headword, part-of-speech, and
-English definition tuples. No personal or identifying information is
-included. The raw source file will be destroyed after thesis completion
-per the agreement.
+English definition tuples with no personal data. The raw source file
+will be destroyed after thesis completion per the agreement.
 
 The raw RTF file was cleaned through multi-stage processing addressing
 four categories:
@@ -130,32 +124,28 @@ four categories:
   decoding, Unicode normalization.
 - Orthographic normalization: umlaut vowel conversion, spacing and
   punctuation fixes, part-of-speech tag standardization.
-- Language detection: NLTK-based classification of entries by whether
-  their definitions were in English or Meranaw, with lemmatization for
-  inflected forms. Entries with predominantly Meranaw definitions were
-  excluded.
+- Language detection: NLTK-based classification by whether definitions
+  were in English or Meranaw, with lemmatization for inflected forms.
+  Entries with predominantly Meranaw definitions were excluded.
 - Deduplication and merging: exact duplicate removal and subsumption
   merging of redundant definitions.
 
-The result is approximately 4,700 cleaned entries, each with a Meranaw
-headword, a normalized part-of-speech tag, and an English definition.
-Some cleaning-stage purges may have removed entries useful for
-evaluation. Full pipeline details are in the appendix.
+The result is approximately 4,700 cleaned entries. Some cleaning-stage
+purges may have removed entries useful for evaluation. Full pipeline
+details are in the appendix.
 
 The source dataset uses a practical orthography differing from the
 Lobel and Riwarung standard. Circumflex vowels (â, ê, î, ô) are largely
-absent. Some orthographic conventions (e.g., "sh" where the modern
-orthography uses "s" or "z") also differ. These characteristics were
-not known at the design stage and constrained certain aspects of the
-evaluation.
+absent, and some conventions (e.g., "sh" where the modern orthography
+uses "s" or "z") differ.
 
 === Expert Validator
 
 Reference transcriptions were validated by the Head of the Meranaw
 Orthography Team at Mindanao State University, a native Meranaw speaker
 with expertise in Meranaw phonology and orthography. The validator
-provided informed consent and was informed of the purpose and scope of
-the study.
+provided informed consent and was informed of the study's purpose and
+scope.
 
 == Pipeline Specifications
 
@@ -164,23 +154,19 @@ The pipeline has five phases, applied in the order described below.
 === Phase 1: Case Folding
 
 All 26 uppercase ASCII letters and four uppercase circumflex vowels
-(Â, Ê, Î, Ô) map to their lowercase equivalents. This normalizes input
-to a uniform character set so subsequent phases, defined for lowercase,
-apply regardless of input casing. This phase is infrastructure, not
-phonology.
+(Â, Ê, Î, Ô) map to lowercase, normalizing input to a uniform character
+set so subsequent phases apply regardless of input casing. This phase
+is infrastructure, not phonology.
 
 === Phase 2: Digraph and Core Phoneme Mapping
 
 Six context-free mappings apply everywhere in the word. Three encode
 the heavy consonant contrast @lobel_maranao_2009: "ph" maps to /p'/,
-"th" to /t'/, and "kh" to /k'/. The letter "z" maps to /s'/, the
-orthographic representation of the ejective fricative in the modern
-orthography. The digraph "ng" maps to /ŋ/. The letter "e" maps to /ə/,
-consistent with the four-vowel system documented by
-@lobel_maranao_2011 and @lobel_philippine_2013. These mappings are
-compiled into one transducer that applies all six simultaneously. No
-ordering dependency exists among them because they operate on disjoint
-grapheme sequences.
+"th" to /t'/, and "kh" to /k'/. The letter "z" maps to /s'/, "ng" to
+/ŋ/, and "e" to /ə/, consistent with the four-vowel system documented
+by @lobel_maranao_2011 and @lobel_philippine_2013. The mappings are
+compiled into one transducer applied simultaneously; no ordering
+dependency exists among them.
 
 === Phase 3: Word-Final Glottal Stop Resolution
 
@@ -194,52 +180,44 @@ word boundary:
 - `î → iʔ / _ [EOS]`
 - `ô → oʔ / _ [EOS]`
 
-A circumflex vowel not at the word end is left unchanged. The
-apostrophe-to-glottal rule (`' → ʔ / _ [EOS]`) was disabled because the
-apostrophe is used inconsistently in the source dataset.
-
-This phase follows digraph mapping. Digraphs like "kh" must resolve
-to single phonemes before individual character-level rules operate.
+A circumflex vowel elsewhere in the word is left unchanged. The
+apostrophe rule (`' → ʔ / _ [EOS]`) was disabled due to inconsistent
+apostrophe usage in the source dataset. This phase follows digraph
+mapping so that digraphs resolve to single phonemes before individual
+character-level rules operate.
 
 === Phase 4: Hiatus Resolution
 
-Hiatus occurs when two vowels from different syllables are adjacent.
-Meranaw inserts a glide between specific vowel pairs
+Meranaw inserts a glide between specific adjacent vowel pairs
 @lobel_maranao_2011. Three context-sensitive insertion rules apply:
 
 - `∅ → w / o _ a`
 - `∅ → y / i _ a`
 - `∅ → y / i _ o`
 
-The empty input (`∅`) means the rule inserts a glide without modifying
-an existing character. The left and right contexts are the two vowels
-that trigger insertion. A fourth rule inserting /ʔ/ between any two
-adjacent vowels was disabled; the literature describes specific glide
-contexts, not a general glottal insertion across all vowel pairs.
-
-This phase follows glottal resolution. Expanding a circumflex vowel
-(e.g., â to aʔ) creates new vowel adjacencies that were absent from the
-original input. Hiatus must run after glottal to see these new
-adjacencies for glide insertion.
+A fourth rule inserting /ʔ/ between any two adjacent vowels was
+disabled; the literature describes specific glide contexts, not a
+general glottal insertion. This phase follows glottal resolution
+because expanding a circumflex vowel (e.g., â to aʔ) creates new vowel
+adjacencies. Hiatus must see these new adjacencies for glide insertion.
 
 === Phase 5: Exception Dictionary
 
 The exception dictionary bypasses the FST cascade. Listed words return
-their stored transcription directly without running any preceding
-phases. The dictionary was empty during evaluation and exists as
-infrastructure for irregular words or loanwords.
+their stored transcription directly. The dictionary was empty during
+evaluation and exists as infrastructure for irregular words or
+loanwords.
 
 === Scope Exclusions
 
 Two rule files were present but disabled. Schwa epenthesis rules,
-optionally inserting /ə/ between certain consonant clusters, were
-described by @lobel_philippine_2013 but disabled due to uncertainty
-about the precise conditions under which epenthesis applies. Ambiguous
-consonant branching rules, which let consonants produce both plain and
-ejective pronunciations when the orthography is unspecified, address
-the older orthography and require a probabilistic disambiguation layer
-not built in this study. Both files can be activated by toggling their
-entries in the pipeline manifest.
+optionally inserting /ə/ between consonant clusters, were described by
+@lobel_philippine_2013 but disabled due to uncertainty about the
+conditions under which epenthesis applies. Ambiguous consonant
+branching rules, which produce both plain and ejective pronunciations
+for consonants in the older orthography, require a probabilistic
+disambiguation layer not built in this study. Both files can be
+activated by toggling their entries in the pipeline manifest.
 
 == Evaluation Protocol
 
@@ -250,21 +228,16 @@ The system was evaluated by comparing its transcriptions against a
 
 The sample was drawn from the cleaned lexicon of approximately 4,700
 entries through stratified bigram-frequency sampling. Each word was
-decomposed into bigrams (e.g., "khatendo" yields "kh," "ha," "at,"
-"te," "en," "nd," "do"). The frequency of each bigram was looked up
-across the full lexicon, and the word was scored by its rarest bigram.
-A word with a singleton bigram (frequency = 1) receives the score 1.
-
-The scored words were sorted and divided into three equal strata:
-Rare (frequencies 1 to 108), Medium (108 to 161), and Common (161 to
-638). Sampling drew 67, 67, and 66 words respectively, totaling 200,
-with a fixed random seed of 42. The fixed seed ensures reproducibility.
-
-This method optimizes for orthographic coverage across the full
-character-pair frequency spectrum. It does not guarantee every rule is
-exercised. Orthographic coverage was prioritized because the system
-operates on surface orthographic forms; a rule-aware sample would
-require prior knowledge of which processes each word triggers.
+decomposed into bigrams and scored by the frequency of its rarest
+bigram across the full lexicon; a word with a singleton bigram
+(frequency = 1) receives the score 1. The scored words were sorted and
+divided into three equal strata: Rare (frequencies 1 to 108), Medium
+(108 to 161), and Common (161 to 638). Sampling drew 67, 67, and 66
+words respectively, totaling 200, with a fixed random seed of 42 for
+reproducibility. This method optimizes for orthographic coverage across
+the character-pair frequency spectrum but does not guarantee every
+phonological rule is exercised. Orthographic coverage was prioritized
+because the system operates on surface orthographic forms.
 
 === Expert Validation Protocol
 
@@ -272,28 +245,25 @@ The validator reviewed each predicted transcription alongside the
 orthographic form, part-of-speech tag, and English definition. A blank
 correction field means acceptance: the validator confirmed the
 prediction as correct. A blank is deliberate confirmation, not missing
-data. A filled field provides the corrected form.
-
-Correction formats varied. Some provided corrected IPA directly; others
-provided a corrected orthographic form. The validator also supplied
-notes identifying whether errors were due to orthographic mistakes in
-the source, missing rules, or uncertain entries.
+data. A filled field provides the corrected transcription. Correction
+formats varied; some provided corrected IPA directly, others a
+corrected orthographic form. The validator also identified whether
+errors were due to orthographic mistakes in the source, missing rules,
+or uncertain entries.
 
 === Glottal Rule Testing
 
 The 200-word sample contained no circumflex vowels because the source
-dataset uses a practical orthography that omits them. To verify the
-glottal rules independently, five attested circumflex words from Lobel
-and Riwarung (2011) were tested: endô, dî, watâ, batî, and kakâ. Their
-pipeline transcriptions were compared against expected pronunciations
-from the source. This standalone test is reported separately from the
-main evaluation.
+dataset omits them. To verify the glottal rules independently, five
+attested circumflex words from Lobel and Riwarung (2011) were tested:
+endô, dî, watâ, batî, and kakâ. Their pipeline transcriptions were
+compared against expected pronunciations from the source.
 
 === Coverage Notes
 
 The "z" to /s'/ mapping was not exercised (no sampled word contained
 "z"), though it is mechanically identical to the five tested digraph
-mappings. The pipeline supports branching via optional rules but no
+mappings. The pipeline supports branching via optional rules, but no
 words in the sample produced multiple paths; this infrastructure
 remained unevaluated.
 
@@ -302,41 +272,34 @@ remained unevaluated.
 The primary metric is word-level exact match accuracy: a prediction
 counts as correct if it matches the reference in every character.
 Overall accuracy includes all 200 words; adjusted accuracy excludes
-entries where the expert identified an orthographic source error (the
-system transcribed the input it received correctly). This separates
-system performance from data quality issues.
-
-Phoneme error rate (PER) @gorman_sigmorphon_2020 was considered as a
-secondary metric but is limited in this evaluation. PER requires
-phoneme-level alignment between predicted and reference transcriptions;
-the expert provided word-level corrections in varying formats. Word-
-level exact match is the more directly interpretable metric for this
-design.
+entries where the expert identified an orthographic source error,
+separating system performance from data quality issues. Phoneme error
+rate (PER) @gorman_sigmorphon_2020 was considered as a secondary metric
+but is limited here because the expert provided word-level corrections
+rather than phoneme-level alignments.
 
 === Error Categorization
 
 Expert annotations were classified into five categories, applied
 during evaluation rather than anticipated at design:
 
-*Category 1: Orthographic source errors.* The orthographic form in the
-dataset was misspelled. The system transcribed the input it received
+*Category 1: Orthographic source errors.* The orthographic form was
+misspelled in the dataset. The system transcribed the input it received
 correctly.
 
 *Category 2: Previously undocumented rules.* The expert identified a
-phonological process absent from published literature and therefore
-not encoded in the pipeline.
+phonological process absent from published literature and not encoded
+in the pipeline.
 
 *Category 3: System rule corrections.* The input was lexically valid,
-but the output differed from the expert's expectation. These entries
-indicate where encoded rules may need refinement.
+but the output differed from the expert's expectation.
 
 *Category 4: Uncertain entries.* The expert flagged the orthography,
-definition, or both as uncertain. The transcription is technically
-correct for the provided form, but the form's validity is unconfirmed.
+definition, or both as uncertain.
 
-*Category 5: Non-lexical entries.* The entry was identified as a name
-or title rather than a lexical Meranaw word. These were excluded from
-lexical error analysis.
+*Category 5: Non-lexical entries.* The entry was a name or title rather
+than a lexical Meranaw word. These were excluded from lexical error
+analysis.
 
 == Ethical Considerations
 
@@ -351,8 +314,8 @@ annotations. The validator is credited by role (Head, Meranaw
 Orthography Team, Mindanao State University).
 
 All phonological rules were derived from published literature. No
-rules were invented or inferred from the source dataset. The dataset
-was used exclusively for evaluation sampling and expert validation.
+rules were invented or inferred from the source dataset, which was used
+exclusively for evaluation sampling and expert validation.
 
 The system source code, rule files, and evaluation corpus are released
 as open-source software for reproducibility and as a reference
