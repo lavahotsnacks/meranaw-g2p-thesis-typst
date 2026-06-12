@@ -46,7 +46,7 @@ The recommendations are divided into practical actions for the current system an
 
 *Probabilistic disambiguation for legacy orthography.* Texts written before the Lobel and Riwarung orthographic reform do not explicitly mark heavy consonants. Activating the ambiguous consonant branching rules and adding a language model to rank candidate pronunciations would extend the system to older texts.
 
-*Integration with speech data.* The Philippine Languages Database @guevara_philippine_2024 provides speech recordings for several Philippine languages. The G2P system can serve as the pronunciation component for Meranaw text-to-speech and automatic speech recognition if such data become available.
+*Integration with speech data.* The Philippine Languages Database #cite(<guevara_philippine_2024>, form: "author") provides speech recordings for several Philippine languages. The G2P system can serve as the pronunciation component for Meranaw text-to-speech and automatic speech recognition if such data become available.
 
 #bibliography-guard()
 

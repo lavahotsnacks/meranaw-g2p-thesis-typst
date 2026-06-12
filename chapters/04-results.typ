@@ -217,9 +217,9 @@ The nine diphthong cases demonstrate the value of expert evaluation: a phonologi
 
 The error profile supports the claim of @kaplan_regular_1994, extended by @karttunen_replace_1995: ordered rewrite rules define regular relations compilable into a single verifiable FST. The 25 annotated entries cluster around data quality and undocumented rules, not encoding or composition errors. This is what verification predicts.
 
-Data-driven G2P requires training data that Meranaw lacks. @novak_wfst-based_2012 reported 66 to 83 percent accuracy for English with a full pronunciation dictionary. @hammond_low-resource_2023 found WER above 79 percent with 100 training examples even with transfer learning. The 90.7 percent adjusted accuracy with zero training data shows that for languages with documented phonology, a rule-based FST approach is not a fallback. It is the appropriate first choice.
+Data-driven G2P requires training data that Meranaw lacks. #cite(<novak_wfst-based_2012>, form: "author") reported 66 to 83 percent accuracy for English with a full pronunciation dictionary. #cite(<hammond_low-resource_2023>, form: "author") found WER above 79 percent with 100 training examples even with transfer learning. The 90.7 percent adjusted accuracy with zero training data shows that for languages with documented phonology, a rule-based FST approach is not a fallback. It is the appropriate first choice.
 
-@aquino_g2p_2019 achieved 91 to 94 percent accuracy for Tagalog, Cebuano, and Hiligaynon using a data-driven approach with training corpora. The comparable result here confirms both approaches converge on similar accuracy when the orthography is shallow and the rules are well-documented.
+#cite(<aquino_g2p_2019>, form: "author") achieved 91 to 94 percent accuracy for Tagalog, Cebuano, and Hiligaynon using a data-driven approach with training corpora. The comparable result here confirms both approaches converge on similar accuracy when the orthography is shallow and the rules are well-documented.
 
 === Limitations
 
