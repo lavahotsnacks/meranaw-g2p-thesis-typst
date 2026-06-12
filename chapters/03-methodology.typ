@@ -44,14 +44,10 @@ The evaluation sample was drawn from a digitized Meranaw-English dictionary by a
 
 The raw RTF file was cleaned in four stages:
 
-- Structural normalization: RTF header removal, hexadecimal character
-decoding, Unicode normalization.
-- Orthographic normalization: umlaut vowel conversion, spacing and
-punctuation fixes, part-of-speech tag standardization.
-- Language detection: NLTK-based classification by whether definitions
-were in English or Meranaw, with lemmatization for inflected forms. Entries with predominantly Meranaw definitions were excluded.
-- Deduplication and merging: exact duplicate removal and subsumption
-merging of redundant definitions.
+- Structural normalization: RTF header removal, hexadecimal character decoding, Unicode normalization.
+- Orthographic normalization: umlaut vowel conversion, spacing and punctuation fixes, part-of-speech tag standardization.
+- Language detection: NLTK-based classification by whether definitions were in English or Meranaw, with lemmatization for inflected forms. Entries with predominantly Meranaw definitions were excluded.
+- Deduplication and merging: exact duplicate removal and subsumption merging of redundant definitions.
 
 The result is approximately 4,700 cleaned entries (full details in appendix). The source dataset uses a practical orthography with circumflex vowels largely absent; the evaluation sample inherited this limitation.
 
