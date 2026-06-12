@@ -22,7 +22,7 @@ The system maps a Meranaw word (Lobel and Riwarung orthography) to an IPA phonem
 
 The conversion runs through five phases: case folding, digraph mapping, glottal resolution, hiatus resolution, and exception lookup. Each phase is compiled into a transducer; all five are composed into a single machine that executes in one pass.
 
-Compilation uses Pynini's context-dependent rewrite compiler (cdrewrite), which implements the replace operator of @karttunen_replace_1995. A rewrite rule takes the form "change X to Y when X appears between a left context and a right context." Before compilation, sigma (the set of all characters) and sigma-star (all possible strings) are defined. cdrewrite takes four arguments: the mapping, the left context, the right context, and sigma-star.
+Compilation uses Pynini's context-dependent rewrite compiler (cdrewrite), which implements the replace operator of #cite(<karttunen_replace_1995>, form: "author"). A rewrite rule takes the form "change X to Y when X appears between a left context and a right context." Before compilation, sigma (the set of all characters) and sigma-star (all possible strings) are defined. cdrewrite takes four arguments: the mapping, the left context, the right context, and sigma-star.
 
 Regular relations are closed under composition @mohri_finite-state_1997, so composing any number of transducers produces another transducer.
 
@@ -94,7 +94,7 @@ The exception dictionary bypasses the FST cascade, returning stored transcriptio
 
 === Scope Exclusions
 
-Two rule files were present but disabled. Schwa epenthesis rules, optionally inserting /ə/ between consonant clusters, were described by @lobel_philippine_2013 but disabled due to uncertainty about epenthesis conditions. Ambiguous consonant branching rules (producing both plain and ejective pronunciations for the older orthography) require a probabilistic disambiguation layer not built here.
+Two rule files were present but disabled. Schwa epenthesis rules, optionally inserting /ə/ between consonant clusters, were described by #cite(<lobel_philippine_2013>, form: "author") but disabled due to uncertainty about epenthesis conditions. Ambiguous consonant branching rules (producing both plain and ejective pronunciations for the older orthography) require a probabilistic disambiguation layer not built here.
 
 == Evaluation Protocol
 

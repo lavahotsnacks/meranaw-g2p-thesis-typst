@@ -215,7 +215,7 @@ The high digraph mapping accuracy confirms that the orthography is phonologicall
 
 The nine diphthong cases demonstrate the value of expert evaluation: a phonological process absent from published literature was consistently identified. Encoding this finding requires three additional context-sensitive rewrite rules with no architectural changes.
 
-The error profile supports the claim of @kaplan_regular_1994, extended by @karttunen_replace_1995: ordered rewrite rules define regular relations compilable into a single verifiable FST. The 25 annotated entries cluster around data quality and undocumented rules, not encoding or composition errors. This is what verification predicts.
+The error profile supports the claim of #cite(<kaplan_regular_1994>, form: "author"), extended by #cite(<karttunen_replace_1995>, form: "author"): ordered rewrite rules define regular relations compilable into a single verifiable FST. The 25 annotated entries cluster around data quality and undocumented rules, not encoding or composition errors. This is what verification predicts.
 
 Data-driven G2P requires training data that Meranaw lacks. #cite(<novak_wfst-based_2012>, form: "author") reported 66 to 83 percent accuracy for English with a full pronunciation dictionary. #cite(<hammond_low-resource_2023>, form: "author") found WER above 79 percent with 100 training examples even with transfer learning. The 90.7 percent adjusted accuracy with zero training data shows that for languages with documented phonology, a rule-based FST approach is not a fallback. It is the appropriate first choice.
 

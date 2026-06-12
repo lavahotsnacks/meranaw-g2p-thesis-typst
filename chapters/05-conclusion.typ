@@ -18,7 +18,7 @@ The evaluation confirmed that the pipeline correctly encodes the phonological ru
 
 == Conclusions
 
-*The phonological rules governing Meranaw G2P were identified from published descriptions.* The heavy consonant contrast, the four-vowel system with schwa, word-final glottal stop resolution, and glide epenthesis are documented by @lobel_maranao_2009 and @lobel_maranao_2011. These were synthesized into an ordered five-phase framework.
+*The phonological rules governing Meranaw G2P were identified from published descriptions.* The heavy consonant contrast, the four-vowel system with schwa, word-final glottal stop resolution, and glide epenthesis are documented by #cite(<lobel_maranao_2009>, form: "author") and #cite(<lobel_maranao_2011>, form: "author"). These were synthesized into an ordered five-phase framework.
 
 *The identified rules were formalized into rewrite notation.* Six context-free mappings encode digraphs, schwa, velar nasal, and ejective fricative. Four context-sensitive rules encode word-final glottal resolution. Three context-sensitive rules encode hiatus resolution. Each rule specifies its input, output, left context, and right context.
 
