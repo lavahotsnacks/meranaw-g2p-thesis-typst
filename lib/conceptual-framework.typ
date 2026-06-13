@@ -80,7 +80,7 @@
         Context-free mappings (TSV) · Context-sensitive rules (YAML) · Exception dictionary\
         \
         *FST Compilation & Composition* (O3)\
-        case #sym.arrow.r digraphs #sym.arrow.r glottal #sym.arrow.r hiatus #sym.arrow.l exceptions.tsv\
+        case #sym.arrow.r digraphs #sym.arrow.r conventions #sym.arrow.r glottal #sym.arrow.r hiatus #sym.arrow.l exceptions.tsv\
         Composed FST (single-pass transducer)
       ]),
       width: cmain,
