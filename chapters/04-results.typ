@@ -108,24 +108,40 @@ Five entries were marked as uncertain and one as non-lexical. All six were accep
 === Firing Statistics
 
 #figure(
-  caption: [Rule firing frequency across the 200-word gold standard. The schwa mapping is the most frequently triggered rule (~45% of words). The glottal resolution rules were tested separately (the sample contained no circumflex vowels).],
-  table(
-    columns: (auto, auto, auto),
-    [*Rule*], [*File*], [*Words triggered (%)*],
-    table.hline(),
-    [e → ə (schwa)], [digraphs.tsv], [~45%],
-    [ng → ŋ (velar nasal)], [digraphs.tsv], [~20%],
-    [ph → p' (heavy bilabial)], [digraphs.tsv], [~8%],
-    [i_a → iya (glide y)], [hiatus.yaml], [~6%],
-    [kh → k' (heavy velar)], [digraphs.tsv], [~4%],
-    [th → t' (heavy alveolar)], [digraphs.tsv], [~2%],
-    [o_a → owa (glide w)], [hiatus.yaml], [~2%],
-    [i_o → iyo (glide y)], [hiatus.yaml], [~2%],
-    [z → s' (ejective fricative)], [digraphs.tsv], [~0.5%],
-  ),
+  caption: [Rule firing frequency across the 200-word gold standard. The distribution drops sharply from a single dominant rule to several rarely-triggered rules. The glottal resolution rules were tested separately (the sample contained no circumflex vowels).],
+  {
+    set text(size: 9pt)
+    let max-pct = 45
+    let bar-w = 7cm
+    let rows = (
+      ([e #sym.arrow.r ə (schwa)], [digraphs.tsv], 45),
+      ([ng #sym.arrow.r ŋ (velar nasal)], [digraphs.tsv], 20),
+      ([ph #sym.arrow.r p' (heavy bilabial)], [digraphs.tsv], 8),
+      ([i_a #sym.arrow.r iya (glide y)], [hiatus.yaml], 6),
+      ([kh #sym.arrow.r k' (heavy velar)], [digraphs.tsv], 4),
+      ([th #sym.arrow.r t' (heavy alveolar)], [digraphs.tsv], 2),
+      ([o_a #sym.arrow.r owa (glide w)], [hiatus.yaml], 2),
+      ([i_o #sym.arrow.r iyo (glide y)], [hiatus.yaml], 2),
+      ([z #sym.arrow.r s' (ejective fricative)], [digraphs.tsv], 0.5),
+    )
+    stack(
+      spacing: 0.45em,
+      ..rows.map(((rule, file, pct)) => {
+        let w = calc.max(bar-w * pct / max-pct, 2mm)
+        stack(
+          dir: ltr,
+          spacing: 0.6em,
+          align(right, box(width: 5cm, rule)),
+          align(right, box(width: 2.2cm, text(size: 7.5pt, fill: luma(120), file))),
+          rect(width: w, height: 9pt, fill: luma(200)),
+          text(size: 8pt)[#pct%],
+        )
+      }),
+    )
+  },
 )
 
-The schwa mapping is the most active rule, triggered on nearly half of the sampled words, consistent with its central role in Meranaw word-building @lobel_maranao_2011. The heavy consonant digraphs fire at rates proportional to their frequency. All three glide insertion rules are tested.
+The distribution is consistent with the schwa's central role in Meranaw word-building @lobel_maranao_2011.
 
 === Phoneme and Glottal Coverage
 
@@ -211,7 +227,7 @@ Three converging lines of evidence: the quantitative results (WER 12.5 percent, 
 
 === Connection to Literature
 
-The high digraph mapping accuracy confirms that the orthography is phonologically shallow @lobel_maranao_2009. The schwa mapping fired on nearly half of all sampled words, consistent with its central role in Meranaw word-building @lobel_maranao_2011 @lobel_philippine_2013.
+The high digraph mapping accuracy confirms that the orthography is phonologically shallow @lobel_maranao_2009. The firing distribution is consistent with the schwa's central role in Meranaw word-building @lobel_maranao_2011 @lobel_philippine_2013.
 
 The nine diphthong cases demonstrate the value of expert evaluation: a phonological process absent from published literature was consistently identified. Encoding this finding requires three additional context-sensitive rewrite rules with no architectural changes.
 
