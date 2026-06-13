@@ -1,4 +1,5 @@
 #import "../lib/chapter-setup.typ": apply-setup, apply-standalone, bibliography-guard
+#import "../lib/conceptual-framework.typ": g2p-framework
 
 #apply-setup()
 #show: body => apply-standalone(body)
@@ -8,7 +9,7 @@
 
 = Methodology
 
-This chapter describes the system's design, the materials used, the five-phase G2P pipeline, and the evaluation protocol against a 200-word expert-validated gold standard.
+This chapter describes the conceptual framework, system architecture, materials, five-phase G2P pipeline, and evaluation protocol against a 200-word expert-validated gold standard.
 
 == Research Design
 
@@ -16,19 +17,28 @@ This study uses a developmental-evaluative design: a computational artifact is b
 
 The system uses a rule-based finite-state transducer approach implemented with Pynini @gorman_pynini_2016 (wrapping OpenFST @allauzen_openfst_2007). Rationale appears in Chapter 2.
 
+== Conceptual Framework
+
+The conceptual framework in Figure 3.1 shows how linguistic knowledge is formalized into rules, compiled into transducers, composed into a pipeline, and evaluated against a gold standard. The framework rests on the result of #cite(<kaplan_regular_1994>, form: "author"): an ordered set of context-sensitive rewrite rules defines a regular relation compilable into a single FST through composition @mohri_finite-state_1997. The G2P mapping from Meranaw text to phonemic transcription is therefore a regular relation. The pipeline is extensible: rules are stored as text files separate from engine code; adding or reordering rules requires editing a YAML or TSV file, not Python source.
+
+#figure(
+  caption: [Conceptual framework for the Meranaw G2P system. The framework maps the four specific objectives (O1--O4) to system components. Arrows represent data flow between tiers.],
+  g2p-framework(),
+)
+
+At the top, three knowledge sources feed the framework (Objective 1): published phonological descriptions of Meranaw, a digitized Meranaw lexicon, and a native-speaker expert validator. These feed rule formalization (Objective 2), where linguistic descriptions become executable rewrite rules. Context-free mappings are encoded in TSV files. Context-sensitive rules are encoded in YAML files specifying input, output, left context, right context, and mode. An exception dictionary provides direct lookup for words that bypass the cascade.
+
+The formalized rules are compiled into individual FSTs and composed in the order specified by the pipeline manifest (Objective 3). The composed transducer handles all five phases in a single pass, with the exception dictionary applied as a final override. Execution takes a Meranaw word as input and produces a deterministic IPA output. Rule tracing records which files fired, which rules triggered, and what intermediate forms were produced at each phase.
+
+At the bottom, evaluation (Objective 4) compares the system's output against a stratified gold standard validated by an expert. Errors are classified by type, and corrections feed back into rule formalization without engine code changes. The cascade ordering is enforced by the pipeline manifest: digraph mapping must complete before glottal resolution because expanding a circumflex vowel creates new vowel adjacencies that hiatus must see.
+
 == System Architecture
 
 The system maps a Meranaw word (Lobel and Riwarung orthography) to an IPA phoneme string. The input alphabet covers all orthographic characters: 26 lowercase letters, uppercase variants, the apostrophe, and four circumflex vowels. The output alphabet covers the 24 Meranaw phonemes documented by Lobel and Riwarung (2011). Two boundary markers (\[BOS\] and \[EOS\]) form the universal alphabet, enabling word-boundary context references in rules.
 
-The conversion runs through five phases: case folding, digraph mapping, glottal resolution, hiatus resolution, and exception lookup. Each phase is compiled into a transducer; all five are composed into a single machine that executes in one pass.
+Compilation uses Pynini's context-dependent rewrite compiler (cdrewrite), which implements the replace operator of #cite(<karttunen_replace_1995>, form: "author"). A rewrite rule takes the form "change X to Y when X appears between a left context and a right context." Before compilation, sigma (the set of all characters) and sigma-star (all possible strings) are defined. cdrewrite takes four arguments: the mapping, the left context, the right context, and sigma-star. Regular relations are closed under composition @mohri_finite-state_1997, so composing any number of transducers produces another transducer.
 
-Compilation uses Pynini's context-dependent rewrite compiler (cdrewrite), which implements the replace operator of #cite(<karttunen_replace_1995>, form: "author"). A rewrite rule takes the form "change X to Y when X appears between a left context and a right context." Before compilation, sigma (the set of all characters) and sigma-star (all possible strings) are defined. cdrewrite takes four arguments: the mapping, the left context, the right context, and sigma-star.
-
-Regular relations are closed under composition @mohri_finite-state_1997, so composing any number of transducers produces another transducer.
-
-Rules are stored separately from engine code. Context-free mappings are two-column tab-separated files; context-sensitive rules are YAML files with fields for input, output, left context, right context, and mode. Rules can be added, reordered, or disabled by editing text files without engine code changes. The pipeline records which rules fired and what intermediate forms were produced.
-
-The output is deterministic: each input produces one fixed output.
+Context-free mappings are specified as two-column tab-separated files; context-sensitive rules are specified as YAML files with fields for input, output, left context, right context, and mode. The pipeline records which rules fired and what intermediate forms were produced.
 
 == Materials
 
