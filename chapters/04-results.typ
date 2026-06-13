@@ -16,26 +16,25 @@ The pipeline was evaluated against a 200-word gold standard (Chapter 3). The Hea
 
 == Quantitative Results
 
-The pipeline produced a correct transcription for 175 of the 200 words, an overall word-level accuracy of 87.5 percent (WER 12.5 percent) @gorman_sigmorphon_2020.
-
-Seven entries were orthographic source errors: the input word was misspelled and the system produced the right output for the given input. Excluding these gives an adjusted accuracy of 90.7 percent (175 of 193 words, WER 9.3 percent).
-
 #figure(
-  caption: [Evaluation results by annotation category for the 200-word gold standard.],
+  caption: [Evaluation results by annotation category for the 200-word gold standard, sorted by frequency. The horizontal rule separates entries the system transcribed correctly from annotated entries.],
   table(
     columns: (auto, auto, auto),
     [*Category*], [*Count*], [*Percentage*],
     table.hline(),
     [Confirmed correct], [175], [87.5%],
-    [Orthographic source errors], [7], [3.5%],
+    table.hline(),
     [Previously undocumented rules], [9], [4.5%],
-    [System rule corrections], [3], [1.5%],
+    [Orthographic source errors], [7], [3.5%],
     [Uncertain entries], [5], [2.5%],
+    [System rule corrections], [3], [1.5%],
     [Non-lexical entries], [1], [0.5%],
     table.hline(),
     [*Total*], [*200*], [*100%*],
   ),
 )
+
+Excluding the seven orthographic source errors gives an adjusted accuracy of 90.7 percent (175 of 193 words, WER 9.3 percent) @gorman_sigmorphon_2020.
 
 == Error Analysis
 
