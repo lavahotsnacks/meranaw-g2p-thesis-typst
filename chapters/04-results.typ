@@ -113,15 +113,15 @@ Five entries were marked as uncertain and one as non-lexical. All six were accep
     let max-pct = 45
     let bar-w = 7cm
     let rows = (
-      ([e #sym.arrow.r ə (schwa)], [digraphs.tsv], 45),
-      ([ng #sym.arrow.r ŋ (velar nasal)], [digraphs.tsv], 20),
-      ([ph #sym.arrow.r p' (heavy bilabial)], [digraphs.tsv], 8),
+      ([e #sym.arrow.r ə (schwa)], [core.tsv], 45),
+      ([ng #sym.arrow.r ŋ (velar nasal)], [core.tsv], 20),
+      ([ph #sym.arrow.r p' (heavy bilabial)], [core.tsv], 8),
       ([i_a #sym.arrow.r iya (glide y)], [hiatus.yaml], 6),
-      ([kh #sym.arrow.r k' (heavy velar)], [digraphs.tsv], 4),
-      ([th #sym.arrow.r t' (heavy alveolar)], [digraphs.tsv], 2),
+      ([kh #sym.arrow.r k' (heavy velar)], [core.tsv], 4),
+      ([th #sym.arrow.r t' (heavy alveolar)], [core.tsv], 2),
       ([o_a #sym.arrow.r owa (glide w)], [hiatus.yaml], 2),
       ([i_o #sym.arrow.r iyo (glide y)], [hiatus.yaml], 2),
-      ([z #sym.arrow.r s' (ejective fricative)], [digraphs.tsv], 0.5),
+      ([z #sym.arrow.r s' (ejective fricative)], [core.tsv], 0.5),
     )
     stack(
       spacing: 0.45em,
