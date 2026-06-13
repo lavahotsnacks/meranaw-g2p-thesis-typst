@@ -1,4 +1,5 @@
 // Conceptual framework diagram for Meranaw G2P study.
+// CIPO model: Context → (Input → Process → Output) → Evaluation.
 // Uses fletcher for node-and-arrow layout on CeTZ.
 
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
@@ -6,175 +7,145 @@
 #let g2p-framework() = {
   set text(size: 9pt)
 
-  let header-fill = rgb("e8e8e8")
-  let body-fill = rgb("fafafa")
-  let box-stroke = 0.5pt + luma(160)
-  let tier-width = 12.5cm
-  let box-w = 3.6cm
-  let box-h = 1.1cm
-  let tier-inset = 6pt
+  let hdr = rgb("e8e8e8")
+  let bdy = rgb("fafafa")
+  let bs = 0.5pt + luma(160)
+  let cside = 3.4cm
+  let cmain = 6cm
+  let ibw = 1.8cm
+  let ibh = 1.2cm
 
   diagram(
-    cell-size: 8mm,
-    spacing: 0.5em,
+    cell-size: 7mm,
+    spacing: (2.5em, 1.2em),
     node-stroke: 0.6pt + luma(140),
     node-fill: none,
 
-    // === Tier 1: Knowledge Sources ===
-    node((0, 0),
-      align(center)[*Knowledge Sources* (Objective 1)],
-      width: tier-width,
-      fill: header-fill,
+    // === Context (O1) — center, above ===
+    node((1, 0),
+      align(center)[*Context* (Objective 1)],
+      width: cmain,
+      fill: hdr,
     ),
-    node((0, 1),
+    node((1, 1),
       {
-        set text(size: 8pt)
+        set text(size: 7pt)
         stack(
           dir: ltr,
-          spacing: 0.7em,
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Published Linguistic Works]),
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Digitized Lexicon]),
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Native-Speaker Expert\ Validator]),
+          spacing: 0.3em,
+          align(center, rect(width: ibw, height: ibh, fill: white, stroke: bs, inset: 2pt)[
+            Published\ Literature
+          ]),
+          align(center, rect(width: ibw, height: ibh, fill: white, stroke: bs, inset: 2pt)[
+            Digitized\ Lexicon
+          ]),
+          align(center, rect(width: ibw, height: ibh, fill: white, stroke: bs, inset: 2pt)[
+            Expert\ Validator
+          ]),
         )
       },
-      width: tier-width,
-      fill: body-fill,
-      inset: tier-inset,
+      width: cmain,
+      fill: bdy,
+      inset: 4pt,
     ),
 
-    edge("d", "->"),
+    // === Context → Process arrow ===
+    edge((1, 1), (1, 2), "->"),
 
-    // === Tier 2: Rule Formalization ===
+    // === Input (left) ===
     node((0, 2),
-      align(center)[*Rule Formalization* (Objective 2)],
-      width: tier-width,
-      fill: header-fill,
+      align(center)[*Input*],
+      width: cside,
+      fill: hdr,
     ),
     node((0, 3),
-      {
-        set text(size: 8pt)
-        stack(
-          dir: ltr,
-          spacing: 0.7em,
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Context-Free Mappings\ (TSV)]),
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Context-Sensitive Rules\ (YAML)]),
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Exception Dictionary\ (TSV)]),
-        )
-      },
-      width: tier-width,
-      fill: body-fill,
-      inset: tier-inset,
+      align(center, rect(width: 2.8cm, height: 1.3cm, fill: white, stroke: bs, inset: 5pt)[
+        Meranaw Word
+      ]),
+      width: cside,
+      fill: bdy,
+      inset: 5pt,
     ),
 
-    edge("d", "->"),
-
-    // === Tier 3: FST Compilation & Composition ===
-    node((0, 4),
-      align(center)[*FST Compilation & Composition* (Objective 3)],
-      width: tier-width,
-      fill: header-fill,
+    // === Process (center, O2+O3) ===
+    node((1, 2),
+      align(center)[*Process* (Objectives 2--3)],
+      width: cmain,
+      fill: hdr,
     ),
-    node((0, 5),
-      align(center, rect(
-        width: 12cm,
-        fill: white, stroke: box-stroke, inset: 6pt,
-      )[
+    node((1, 3),
+      align(center, rect(width: 5.4cm, fill: white, stroke: bs, inset: 5pt)[
         #set text(size: 8pt)
-        case #sym.arrow.r digraphs #sym.arrow.r glottal #sym.arrow.r hiatus\
-        #sym.arrow.l exceptions.tsv\
-        *Composed FST (single-pass transducer)*
+        *Rule Formalization* (O2)\
+        Context-free mappings (TSV) · Context-sensitive rules (YAML) · Exception dictionary\
+        \
+        *FST Compilation & Composition* (O3)\
+        case #sym.arrow.r digraphs #sym.arrow.r glottal #sym.arrow.r hiatus #sym.arrow.l exceptions.tsv\
+        Composed FST (single-pass transducer)
       ]),
-      width: tier-width,
-      fill: body-fill,
-      inset: tier-inset,
+      width: cmain,
+      fill: bdy,
+      inset: 5pt,
     ),
 
-    edge("d", "->"),
-
-    // === Tier 4: Execution ===
-    node((0, 6),
-      align(center)[*Execution*],
-      width: tier-width,
-      fill: header-fill,
+    // === Output (right) ===
+    node((2, 2),
+      align(center)[*Output*],
+      width: cside,
+      fill: hdr,
     ),
-    node((0, 7),
+    node((2, 3),
       {
         set text(size: 8pt)
-        stack(
-          dir: ltr,
-          spacing: 1.2em,
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Meranaw Word\ Input]),
-          align(center + horizon, text(size: 12pt)[#sym.arrow.r]),
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[IPA Output]),
-        )
+        align(center, rect(width: 2.8cm, height: 1.6cm, fill: white, stroke: bs, inset: 5pt)[
+          IPA Phonemic Transcription
+        ])
+        v(3pt)
+        align(center, text(size: 6.5pt, fill: luma(120))[
+          Rule tracing: files fired, rules triggered, intermediate forms
+        ])
       },
-      width: tier-width,
-      fill: body-fill,
-      inset: tier-inset,
-    ),
-    node((0, 8),
-      align(center, text(size: 7pt, fill: luma(120))[
-        Rule tracing records files fired, rules triggered, and intermediate forms
-      ]),
-      width: tier-width,
-      fill: none,
+      width: cside,
+      fill: bdy,
+      inset: 5pt,
     ),
 
-    edge("d", "->"),
+    // === Input → Process → Output arrows ===
+    edge((0, 3), (1, 3), "->"),
+    edge((1, 3), (2, 3), "->"),
 
-    // === Tier 5: Evaluation ===
-    node((0, 9),
+    // === Evaluation (O4) — below Process, same column ===
+    node((1, 4),
       align(center)[*Evaluation* (Objective 4)],
-      width: tier-width,
-      fill: header-fill,
+      width: cmain,
+      fill: hdr,
     ),
-    node((0, 10),
+    node((1, 5),
       {
-        set text(size: 8pt)
+        set text(size: 7pt)
         stack(
           dir: ltr,
-          spacing: 0.7em,
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Gold Standard]),
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Expert\ Validation]),
-          align(center, rect(
-            width: box-w, height: box-h,
-            fill: white, stroke: box-stroke, inset: 4pt,
-          )[Error Analysis]),
+          spacing: 0.3em,
+          align(center, rect(width: ibw, height: ibh, fill: white, stroke: bs, inset: 2pt)[
+            Gold\ Standard
+          ]),
+          align(center, rect(width: ibw, height: ibh, fill: white, stroke: bs, inset: 2pt)[
+            Expert\ Validation
+          ]),
+          align(center, rect(width: ibw, height: ibh, fill: white, stroke: bs, inset: 2pt)[
+            Error\ Analysis
+          ]),
         )
       },
-      width: tier-width,
-      fill: body-fill,
-      inset: tier-inset,
+      width: cmain,
+      fill: bdy,
+      inset: 4pt,
+    ),
+
+    // === Feedback: Evaluation → Process ===
+    edge((1, 5), (1, 3), "->",
+      bend: -70deg,
+      stroke: (thickness: 0.8pt, dash: "dashed"),
     ),
   )
 }
