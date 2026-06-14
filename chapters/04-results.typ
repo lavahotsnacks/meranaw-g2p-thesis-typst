@@ -107,25 +107,25 @@ Five entries were marked as uncertain and one as non-lexical. All six were accep
 === Firing Statistics
 
 #figure(
-  caption: [Rule firing frequency across the 200-word gold standard. The distribution drops sharply from a single dominant rule to several rarely-triggered rules. The glottal resolution rules were tested separately (the sample contained no circumflex vowels).],
+  caption: [Rule firing frequency across the 200-word gold standard (n = 200). The schwa mapping is the most active rule, firing in more than a third of all words. Glottal resolution rules were tested separately (the sample contained no circumflex vowels).],
   {
     set text(size: 9pt)
-    let max-pct = 45
+    let max-pct = 34.5
     let bar-w = 7cm
     let rows = (
-      ([ph #sym.arrow.r p' (heavy bilabial)], [digraphs.tsv], 8),
-      ([kh #sym.arrow.r k' (heavy velar)], [digraphs.tsv], 4),
-      ([th #sym.arrow.r t' (heavy alveolar)], [digraphs.tsv], 2),
-      ([e #sym.arrow.r ə (schwa)], [conventions.tsv], 45),
-      ([ng #sym.arrow.r ŋ (velar nasal)], [conventions.tsv], 20),
-      ([z #sym.arrow.r s' (ejective fricative)], [conventions.tsv], 0.5),
-      ([i_a #sym.arrow.r iya (glide y)], [hiatus.yaml], 6),
-      ([o_a #sym.arrow.r owa (glide w)], [hiatus.yaml], 2),
-      ([i_o #sym.arrow.r iyo (glide y)], [hiatus.yaml], 2),
+      (69, 34.5, [e #sym.arrow.r ə (schwa)], [conventions.tsv]),
+      (40, 20.0, [ng #sym.arrow.r ŋ (velar nasal)], [conventions.tsv]),
+      (21, 10.5, [ph #sym.arrow.r p' (heavy bilabial)], [digraphs.tsv]),
+      (15, 7.5, [kh #sym.arrow.r k' (heavy velar)], [digraphs.tsv]),
+      (12, 6.0, [th #sym.arrow.r t' (heavy alveolar)], [digraphs.tsv]),
+      (8, 4.0, [i_a #sym.arrow.r iya (glide y)], [hiatus.yaml]),
+      (5, 2.5, [o_a #sym.arrow.r owa (glide w)], [hiatus.yaml]),
+      (3, 1.5, [i_o #sym.arrow.r iyo (glide y)], [hiatus.yaml]),
+      (1, 0.5, [z #sym.arrow.r s' (ejective fricative)], [conventions.tsv]),
     )
     stack(
       spacing: 0.45em,
-      ..rows.map(((rule, file, pct)) => {
+      ..rows.map(((count, pct, rule, file)) => {
         let w = calc.max(bar-w * pct / max-pct, 2mm)
         stack(
           dir: ltr,
@@ -133,7 +133,7 @@ Five entries were marked as uncertain and one as non-lexical. All six were accep
           align(right, box(width: 5cm, rule)),
           align(right, box(width: 2.2cm, text(size: 7.5pt, fill: luma(120), file))),
           rect(width: w, height: 9pt, fill: luma(200)),
-          text(size: 8pt)[#pct%],
+          text(size: 8pt)[#count (#pct%)],
         )
       }),
     )
