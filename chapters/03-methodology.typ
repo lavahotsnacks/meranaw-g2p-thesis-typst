@@ -19,12 +19,12 @@ The system uses a rule-based finite-state transducer approach implemented with P
 
 == Conceptual Framework
 
-The conceptual framework in Figure 3.1 follows the input-process-output (IPO) model, extended with context and evaluation. The framework rests on the result of #cite(<kaplan_regular_1994>, form: "author"): an ordered set of context-sensitive rewrite rules defines a regular relation compilable into a single FST through composition @mohri_finite-state_1997. The G2P mapping from Meranaw text to phonemic transcription is therefore a regular relation. The pipeline is extensible: rules are stored as text files separate from engine code; adding or reordering rules requires editing a YAML or TSV file, not Python source.
-
 #figure(
-  caption: [Conceptual framework for the Meranaw G2P system, organized as an extended input-process-output model. The framework maps the four specific objectives (O1--O4) to system components. Solid arrows represent data flow; the dashed arrow represents the evaluation feedback loop.],
+  caption: [Conceptual framework for the Meranaw G2P system, organized as an extended context-input-process-output (CIPO) model. The framework maps the four specific objectives (O1--O4) to system components. Solid arrows represent data flow; the dashed arrow represents the evaluation feedback loop.],
   g2p-framework(),
 )
+
+The conceptual framework in Figure 3.1 follows the input-process-output (IPO) model, extended with context and evaluation. The framework rests on the result of #cite(<kaplan_regular_1994>, form: "author"): an ordered set of context-sensitive rewrite rules defines a regular relation compilable into a single FST through composition @mohri_finite-state_1997. The G2P mapping from Meranaw text to phonemic transcription is therefore a regular relation. The pipeline is extensible: rules are stored as text files separate from engine code; adding or reordering rules requires editing a YAML or TSV file, not Python source.
 
 The context (Objective 1) consists of three knowledge sources: published phonological descriptions of Meranaw, a digitized Meranaw lexicon, and a native-speaker expert validator. These supply the linguistic knowledge that the process formalizes and the evaluation validates against.
 
