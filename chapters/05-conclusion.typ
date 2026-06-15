@@ -12,47 +12,47 @@ This chapter summarizes the findings, states the conclusions, and recommends pra
 
 == Summary of Findings
 
-The study built the first computational G2P system for Meranaw. Four outcomes correspond to the research objectives.
+The study built the first computational G2P system for Meranaw.
 
-First, the phonological rules governing Meranaw pronunciation were synthesized from published literature. The heavy consonant contrast, the four-vowel system, glottal stop resolution, and glide epenthesis were organized into a five-phase framework.
+First, the phonological rules governing Meranaw pronunciation were synthesized from published literature into an ordered five-phase framework.
 
-Second, the rules were translated into executable rewrite notation. Context-free mappings and context-sensitive rules were encoded in TSV and YAML format, specifying input, output, left context, and right context for every rule.
+Second, the rules were translated into rewrite notation. Context-free mappings and context-sensitive rules were encoded in TSV and YAML format, each specifying its input, output, left context, and right context.
 
-Third, the rules were compiled into a composed finite-state transducer pipeline. All five phase transducers were combined into a single deterministic machine through composition.
+Third, the rules were compiled into a composed FST pipeline. All five phase transducers were combined into a single deterministic machine through composition.
 
-Fourth, the system was evaluated against expert-validated reference transcriptions. The evaluation confirmed that the pipeline correctly encodes the documented rules and surfaced a previously undocumented word-final diphthong resolution process.
+Fourth, the system was evaluated against expert-validated reference transcriptions. The evaluation confirmed that the pipeline correctly encodes the documented rules and surfaced an undocumented diphthong resolution process.
 
 == Conclusions
 
-*Phonological documentation is sufficient for G2P.* The published descriptions of Meranaw phonology #cite(<lobel_maranao_2009>, form: "author") #cite(<lobel_maranao_2011>, form: "author") provided enough detail to build a working computational system without requiring a pronunciation lexicon or training data. This confirms that linguistic documentation, when it captures phonological contrasts and processes, can serve as the sole source for a rule-based G2P pipeline.
+*Phonological documentation is sufficient for G2P.* The published descriptions of Meranaw phonology #cite(<lobel_maranao_2009>, form: "author") and #cite(<lobel_maranao_2011>, form: "author") provided enough detail to build a working system without a pronunciation lexicon. Linguistic documentation that captures phonological contrasts can serve as the sole source for a rule-based G2P pipeline.
 
-*Rewrite notation bridges prose description to computation.* The TSV and YAML rule format proved sufficient to encode both context-free mappings and context-sensitive processes. The separation of rules from engine code allows linguists to modify the system without programming, and the format is replicable for other languages with documented phonology.
+*Rewrite notation bridges prose description to computation.* The TSV and YAML rule format proved sufficient for both context-free mappings and context-sensitive processes. Rules are stored separately from engine code, allowing linguists to modify the system without programming. The format is replicable for other languages with documented phonology.
 
-*FST composition enforces verifiable rule ordering.* Composing five individual phase transducers into a single machine confirmed the theoretical guarantee (#cite(<kaplan_regular_1994>, form: "author") #cite(<karttunen_replace_1995>, form: "author")) that ordered rewrite rules define a regular relation. The deterministic output ensures that the pipeline produces the same transcription for a given input every time, making the system auditable and reproducible.
+*FST composition enforces verifiable rule ordering.* Composing five phase transducers into a single machine confirmed the theoretical guarantee (#cite(<kaplan_regular_1994>, form: "author") #cite(<karttunen_replace_1995>, form: "author")) that ordered rewrite rules define a regular relation. The deterministic output ensures the pipeline produces the same transcription for a given input every time.
 
-*Rule-based evaluation generates linguistic knowledge.* The expert validation not only verified the system's accuracy but also surfaced a word-final diphthong resolution process not described in published literature. This bidirectional benefit -- evaluation validates the system while surfacing gaps in linguistic documentation -- is an inherent advantage of rule-based approaches over data-driven methods that lack interpretability.
+*Rule-based evaluation generates linguistic knowledge.* The expert validation surfaced a diphthong resolution process not described in published literature. This is a bidirectional benefit that data-driven approaches, which lack interpretability, cannot offer.
 
 == Implications
 
-=== Theoretical Implications
+=== Theoretical implications
 
-This study demonstrates that a multi-phase FST cascade can encode a complete phonological system without hand-coded transitions between phases. Each phase in the five-phase pipeline was independently verifiable, and composition preserved determinism across all phases. This supports the broader claim that FST-based phonology scales from theoretical formulation to full-language implementation through systematic composition.
+A multi-phase FST cascade can encode a complete phonological system without hand-coded transitions between phases. Each phase was independently verifiable, and composition preserved determinism across all phases. FST-based phonology scales from theoretical formulation to full-language implementation through systematic composition.
 
-=== Practical Implications
+=== Practical implications
 
-For NLP practitioners, the rule-based approach demonstrates that low-resource languages with documented phonology can build functional G2P systems without requiring large training datasets or speech corpora. The system provides a template for languages that have linguistic documentation but lack the digital resources necessary for data-driven approaches.
+For NLP practitioners, the rule-based approach demonstrates that low-resource languages with documented phonology can build G2P systems without large training datasets or speech corpora. The system provides a template for languages that have linguistic documentation but lack the digital resources for data-driven approaches.
 
-=== Methodological Implications
+=== Methodological implications
 
-The study contributes a replicable methodology for constructing G2P evaluation resources for under-documented languages. The stratified bigram-frequency sampling approach ensured that both rare and common orthographic patterns were represented in the evaluation sample. The expert validation protocol, where a native speaker with linguistic expertise reviews each transcription alongside orthographic and semantic context, provides a template for evaluating systems in languages without existing pronunciation dictionaries.
+A replicable methodology for constructing G2P evaluation resources for under-documented languages. Stratified bigram-frequency sampling ensured both rare and common orthographic patterns were represented. The expert validation protocol, where a native speaker reviews each transcription alongside orthographic and semantic context, provides a template for evaluating systems in languages without pronunciation dictionaries.
 
 == Limitations
 
-The study has three limitations that affect the interpretation of its conclusions.
+Three limitations affect the interpretation of the study's conclusions.
 
-First, the glottal resolution rules could not be tested on the main evaluation sample because the source dataset omits circumflex vowels. While the standalone verification confirmed their function, the conclusion that the system correctly implements all documented rules rests on separate evidence for one of five pipeline phases.
+First, the glottal resolution rules could not be tested on the main sample because the source dataset omits circumflex vowels. The standalone verification confirmed their function, but the conclusion that the system correctly implements all documented rules rests on separate evidence for one of five pipeline phases.
 
-Second, the expert validation relied on a single reviewer. This limits confidence in the accuracy conclusions: inter-reviewer agreement could not be assessed, and individual-judgment variance remains unknown. Replication with additional reviewers would strengthen the conclusions.
+Second, the expert validation relied on a single reviewer. Inter-reviewer agreement could not be assessed, and individual-judgment variance remains unknown. Replication with additional reviewers would strengthen the conclusions.
 
 Third, the diphthong resolution process was identified after evaluation. The conclusion that the pipeline correctly encodes the documented rules holds, but the evaluation also demonstrates that published documentation may not fully describe a language's phonology. Rule-based systems should be paired with expert validation to surface undocumented processes.
 
@@ -76,7 +76,7 @@ The recommendations are divided into practical actions for the current system an
 
 *Integration with speech data.* The Philippine Languages Database #cite(<guevara_philippine_2024>, form: "author") provides speech recordings for several Philippine languages. The G2P system can serve as the pronunciation component for Meranaw TTS and ASR if such data become available. (Addresses the reliance on written-only evaluation; speech data would enable phonetic-level validation.)
 
-The completion of this G2P system for Meranaw marks the language's entry into the computational speech technology ecosystem. With a working pronunciation model, Meranaw can now progress from linguistic documentation to practical language tools. The system's architecture, deliberately language-agnostic, provides a template for other Philippine and Austronesian languages that wait at the same threshold.
+The completion of this G2P system marks Meranaw's entry into the computational speech technology ecosystem. With a working pronunciation model, Meranaw can progress from linguistic documentation to practical language tools. The architecture, deliberately language-agnostic, provides a template for Philippine and Austronesian languages at the same threshold.
 
 #bibliography-guard()
 
