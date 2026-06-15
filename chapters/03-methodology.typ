@@ -36,7 +36,7 @@ The conceptual framework in Figure 3.1 follows the input-process-output (IPO) mo
 
 The context (Objective 1) consists of three knowledge sources: published phonological descriptions of Meranaw, a digitized Meranaw lexicon, and a native-speaker expert validator. These supply the linguistic knowledge that the process formalizes and the evaluation validates against.
 
-The input is a Meranaw word in the Lobel and Riwarung orthography. The process (Objectives 2 and 3) formalizes linguistic descriptions into executable rewrite rules and compiles them into a composed FST. Context-free mappings are encoded in TSV files. Context-sensitive rules are encoded in YAML files specifying input, output, left context, right context, and mode. An exception dictionary provides direct lookup for words that bypass the cascade. The rules are compiled into individual FSTs and composed in the order specified by the pipeline manifest. The composed transducer handles all five phases in a single pass, with the exception dictionary applied as a final override. The output is a deterministic IPA phonemic transcription. Rule tracing records which files fired, which rules triggered, and what intermediate forms were produced at each phase.
+The input is a Meranaw word in the modern Meranaw orthography. The process (Objectives 2 and 3) formalizes linguistic descriptions into executable rewrite rules and compiles them into a composed FST. Context-free mappings are encoded in TSV files. Context-sensitive rules are encoded in YAML files specifying input, output, left context, right context, and mode. An exception dictionary provides direct lookup for words that bypass the cascade. The rules are compiled into individual FSTs and composed in the order specified by the pipeline manifest. The composed transducer handles all five phases in a single pass, with the exception dictionary applied as a final override. The output is a deterministic IPA phonemic transcription. Rule tracing records which files fired, which rules triggered, and what intermediate forms were produced at each phase.
 
 The evaluation (Objective 4) compares the system's output against a stratified gold standard validated by an expert. Errors are classified by type, and corrections feed back into the process without engine code changes (shown as a dashed arrow in Figure 3.1). The cascade ordering is enforced by the pipeline manifest: digraph mapping must complete before glottal resolution because expanding a circumflex vowel creates new vowel adjacencies that hiatus must see.
 
@@ -52,7 +52,7 @@ The study used three materials: published linguistic descriptions as rule source
 
 === Rule Sources
 
-Phonological rules were drawn from Lobel and Riwarung @lobel_maranao_2009 @lobel_maranao_2011 (heavy consonant contrast, the Lobel and Riwarung orthography, word-final glottal stop resolution), Lobel @lobel_philippine_2013 (phonological reanalysis), Kaufman @kaufman_grammar_2010 (clitic pronouns, apostrophe as glottal marker), and Aragon @aragon_grammar_2023 (vowel inventory, orthographic conventions).
+Phonological rules were drawn from Lobel and Riwarung @lobel_maranao_2009 @lobel_maranao_2011 (heavy consonant contrast, the modern Meranaw orthography, word-final glottal stop resolution), Lobel @lobel_philippine_2013 (phonological reanalysis), Kaufman @kaufman_grammar_2010 (clitic pronouns, apostrophe as glottal marker), and Aragon @aragon_grammar_2023 (vowel inventory, orthographic conventions).
 
 === Lexical Dataset
 

@@ -106,7 +106,7 @@ Meranaw has "one of the richest morphologies of any Philippine language" @lobel_
 
 #cite(<kaufman_grammar_2010>, form: "author") analyzed clitic pronouns in Maranao. Clitics appear in second position; Maranao distinguishes three pronoun cases (nominative, genitive, oblique), each mixing clitic and free forms. #cite(<lobel_philippine_2013>, form: "author") confirmed the four-vowel system and heavy consonant inventory with comparative evidence from Maguindanaon and Iranun.
 
-#cite(<aragon_grammar_2023>, form: "author") produced a grammar sketch confirming two coexisting orthographic systems: the 20-letter system (dictionaries and literacy materials, derived from #cite(<mckaughan_maranao_1996>, form: "author")) and the Lobel and Riwarung orthography ("ph," "th," "kh," "z") used by native writers. "No dictionaries, grammar, or instruction books have ever been written in this writing system" @aragon_grammar_2023, although it more closely reflects the phonological system.
+#cite(<aragon_grammar_2023>, form: "author") produced a grammar sketch confirming two coexisting orthographic systems: the 20-letter system (dictionaries and literacy materials, derived from #cite(<mckaughan_maranao_1996>, form: "author")) and the modern Meranaw orthography ("ph," "th," "kh," "z") used by native writers. "No dictionaries, grammar, or instruction books have ever been written in this writing system" @aragon_grammar_2023, although it more closely reflects the phonological system.
 
 === Phonotactic Rules Relevant to G2P
 
@@ -122,7 +122,7 @@ The phonological rules a Meranaw G2P system must encode fall into three categori
 
 Orthographic depth refers to how consistently graphemes map to phonemes. Shallow orthographies (Spanish, Tagalog) have predictable mappings. Deep orthographies (English) have inconsistencies: "ough" in "tough," "through," "though."
 
-The Lobel and Riwarung orthography is deliberately shallow @lobel_maranao_2009. The digraph system eliminates orthographic ambiguity: "p" is always /p/, "ph" is always /p'/. No single letter maps to multiple phonemes, and no single phoneme has multiple spellings. The orthography "more closely resembles the actual phonological system" @aragon_grammar_2023. The G2P task for Meranaw is therefore not resolving ambiguity but encoding multi-step, context-sensitive, ordered processes the orthography alone does not express.
+The modern Meranaw orthography is deliberately shallow @lobel_maranao_2009. The digraph system eliminates orthographic ambiguity: "p" is always /p/, "ph" is always /p'/. No single letter maps to multiple phonemes, and no single phoneme has multiple spellings. The orthography "more closely resembles the actual phonological system" @aragon_grammar_2023. The G2P task for Meranaw is therefore not resolving ambiguity but encoding multi-step, context-sensitive, ordered processes the orthography alone does not express.
 
 == Synthesis
 
