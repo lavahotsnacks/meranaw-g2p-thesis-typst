@@ -52,10 +52,10 @@ To design, implement, and evaluate a rule-based grapheme-to-phoneme conversion s
 
 === Specific objectives
 
-- To identify and synthesize the phonological rules governing Meranaw grapheme-to-phoneme conversion
-- To formalize the identified rules into rewrite notation as context-free mappings and context-sensitive rewrite rules
-- To compile the formalized rules into a finite-state transducer pipeline
-- To evaluate the system against an expert-validated gold standard
+- To synthesize the phonological rules governing Meranaw grapheme-to-phoneme conversion
+- To translate the identified rules into rewrite notation
+- To compile the rules into a finite-state transducer pipeline
+- To evaluate the accuracy of the system against reference transcriptions
 
 == Significance of the Study
 
