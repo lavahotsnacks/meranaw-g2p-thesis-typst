@@ -13,7 +13,7 @@ This chapter describes the conceptual framework, system architecture, materials,
 
 == Research Design
 
-This study uses a developmental-evaluative design: a computational artifact is built and validated against an expert-reviewed gold standard. The methodology is documented for reproducibility from published literature.
+This study uses a developmental-evaluative design: a computational artifact is built and validated against an expert-reviewed gold standard. The methodology is documented for reproducibility from published literature. The methodology is developmental-evaluative; the primary methods are finite-state transducer compilation, stratified sampling, and expert validation.
 
 The system uses a rule-based finite-state transducer approach implemented with Pynini @gorman_pynini_2016 (wrapping OpenFST @allauzen_openfst_2007). Rationale appears in Chapter 2.
 
@@ -24,7 +24,7 @@ The system uses a rule-based finite-state transducer approach implemented with P
   g2p-framework(),
 )
 
-The conceptual framework in Figure 3.1 follows the input-process-output (IPO) model, extended with context and evaluation. The framework rests on the result of #cite(<kaplan_regular_1994>, form: "author"): an ordered set of context-sensitive rewrite rules defines a regular relation compilable into a single FST through composition @mohri_finite-state_1997. The G2P mapping from Meranaw text to phonemic transcription is therefore a regular relation. The pipeline is extensible: rules are stored as text files separate from engine code; adding or reordering rules requires editing a YAML or TSV file, not Python source.
+The conceptual framework in Figure 3.1 follows the input-process-output (IPO) model, extended with context and evaluation. The framework rests on the result of #cite(<kaplan_regular_1994>, form: "author"): an ordered set of context-sensitive rewrite rules defines a regular relation. The G2P mapping from Meranaw text to phonemic transcription is therefore a regular relation. The pipeline is extensible: rules are stored as text files separate from engine code; adding or reordering rules requires editing a YAML or TSV file, not Python source.
 
 The context (Objective 1) consists of three knowledge sources: published phonological descriptions of Meranaw, a digitized Meranaw lexicon, and a native-speaker expert validator. These supply the linguistic knowledge that the process formalizes and the evaluation validates against.
 
@@ -34,11 +34,9 @@ The evaluation (Objective 4) compares the system's output against a stratified g
 
 == System Architecture
 
-The system maps a Meranaw word (Lobel and Riwarung orthography) to an IPA phoneme string. The input alphabet covers all orthographic characters: 26 lowercase letters, uppercase variants, the apostrophe, and four circumflex vowels. The output alphabet covers the 24 Meranaw phonemes documented by Lobel and Riwarung (2011). Two boundary markers (\[BOS\] and \[EOS\]) form the universal alphabet, enabling word-boundary context references in rules.
+The system maps a Meranaw word to a phoneme string. The input alphabet covers all orthographic characters: 26 lowercase letters, uppercase variants, the apostrophe, and four circumflex vowels. The output alphabet covers the 24 Meranaw phonemes documented by Lobel and Riwarung (2011). Two boundary markers (\[BOS\] and \[EOS\]) form the universal alphabet, enabling word-boundary context references in rules.
 
 Compilation uses Pynini's context-dependent rewrite compiler (cdrewrite), which implements the replace operator of #cite(<karttunen_replace_1995>, form: "author"). A rewrite rule takes the form "change X to Y when X appears between a left context and a right context." Before compilation, sigma (the set of all characters) and sigma-star (all possible strings) are defined. cdrewrite takes four arguments: the mapping, the left context, the right context, and sigma-star. Regular relations are closed under composition @mohri_finite-state_1997, so composing any number of transducers produces another transducer.
-
-Context-free mappings are specified as two-column tab-separated files; context-sensitive rules are specified as YAML files with fields for input, output, left context, right context, and mode. The pipeline records which rules fired and what intermediate forms were produced.
 
 == Materials
 
@@ -59,7 +57,7 @@ The raw RTF file was cleaned in four stages:
 - Language detection: NLTK-based classification by whether definitions were in English or Meranaw, with lemmatization for inflected forms. Entries with predominantly Meranaw definitions were excluded.
 - Deduplication and merging: exact duplicate removal and subsumption merging of redundant definitions.
 
-The result is approximately 4,700 cleaned entries (full details in appendix). The source dataset uses a practical orthography with circumflex vowels largely absent; the evaluation sample inherited this limitation.
+The result is 4,741 cleaned entries. The source dataset uses a practical orthography with circumflex vowels largely absent; the evaluation sample inherited this limitation.
 
 === Expert Validator
 
@@ -128,7 +126,7 @@ The "z" to /s'/ mapping was exercised on one word. The pipeline supports branchi
 
 === Evaluation Metrics
 
-The primary metric is word-level exact match accuracy: a prediction is correct if it matches the reference in every character. Adjusted accuracy excludes orthographic source errors, isolating system performance from data quality. Phoneme error rate (PER) @gorman_sigmorphon_2020 was not computed; the expert provided word-level corrections, not phoneme-level alignments.
+The primary metric is word-level exact match accuracy: a prediction is correct if it matches the reference in every character. Adjusted accuracy excludes orthographic source errors, isolating system performance from data quality. Phoneme error rate (PER) measures the normalized edit distance between predicted and reference phoneme sequences @gorman_sigmorphon_2020. PER was not computed; the expert provided word-level corrections, not phoneme-level alignments.
 
 === Error Categorization
 
