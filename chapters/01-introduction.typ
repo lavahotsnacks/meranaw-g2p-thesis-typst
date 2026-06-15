@@ -42,7 +42,7 @@ This study addresses this gap by building the first executable G2P system for Me
 
 == Statement of the Problem
 
-Meranaw phonology has been documented by linguists. These descriptions are written in prose for human readers, but they cannot be executed by a computer. Some rules make the problem more than simple letter replacement, like rules that depend on what's around them or rules firing in a specific order because the output of one feeds the input of another. Existing pronunciation systems or G2P tools have been built for other languages but don't know the rules for Meranaw. The problem this study addresses is the lack of a formal computational model that encodes these documented rules into a system capable of producing accurate phonemic transcription from Meranaw text.
+Meranaw phonology has been documented by linguists. These descriptions are written in prose for human readers; they cannot be executed by a computer. The rules are not simple letter replacements. They are context-sensitive, applying only when specific sounds surround them, and cascading, where one rule must complete before the next runs. Existing G2P tools have been built for other languages but do not encode the rules for Meranaw. No computational model exists that produces phonemic transcription from Meranaw text.
 
 == Research Objectives
 
