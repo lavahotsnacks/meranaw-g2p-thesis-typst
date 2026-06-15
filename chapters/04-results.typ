@@ -36,7 +36,7 @@ Table 4.1 presents the evaluation results by annotation category.
   ),
 )
 
-Excluding the seven orthographic source errors gives an adjusted accuracy of 90.7 percent (175 of 193 words, WER 9.3 percent) @gorman_sigmorphon_2020.
+The 175 confirmed-correct entries (87.5 percent) are those that required no expert annotation. Of the 25 annotated entries, 13 had correct transcriptions despite the annotation: 7 orthographic source errors (the pipeline transcribed the given input correctly), 5 uncertain entries, and 1 non-lexical entry (all three groups were accepted as correct by the expert; see sections below). The remaining 12 entries represent genuine transcription errors: 9 previously undocumented diphthong rules and 3 system rule corrections. The system therefore produced the correct transcription for 188 of 200 words, a transcription accuracy of 94.0 percent. Excluding the 7 orthographic source errors gives an adjusted accuracy of 90.7 percent (175 of 193, WER 9.3 percent) @gorman_sigmorphon_2020.
 
 == Error Analysis
 
@@ -216,11 +216,11 @@ For _thaloan_, the digraph mapping (th → t') completes before hiatus resolutio
 
 === Achievement of Research Objectives
 
-The four specific objectives are addressed. Phonological rules were identified from published descriptions (Objective 1), formalized into rewrite notation (Objective 2), compiled into an FST pipeline (Objective 3), and evaluated at 90.7 percent adjusted accuracy against a 200-word expert-validated gold standard (Objective 4).
+The four specific objectives are addressed. Phonological rules were identified from published descriptions (Objective 1), formalized into rewrite notation (Objective 2), compiled into an FST pipeline (Objective 3), and evaluated at 94.0 percent transcription accuracy against a 200-word expert-validated gold standard (Objective 4).
 
 === Interpretation
 
-The 87.5 percent accuracy reflects correct rule encoding and composition ordering. In a rule-based FST, high accuracy does not indicate overfitting. Composing transducers always produces another transducer @mohri_finite-state_1997, so a correctly composed pipeline produces correct output for every input it is designed to handle.
+The 94.0 percent transcription accuracy reflects correct rule encoding and composition ordering. In a rule-based FST, high accuracy does not indicate overfitting. Composing transducers always produces another transducer @mohri_finite-state_1997, so a correctly composed pipeline produces correct output for every input it is designed to handle.
 
 The error profile supports this. Of 25 annotated entries, 9 are a previously undocumented phonological process, 7 are data quality issues, and 3 are rule refinements. An error profile this narrow is consistent with a system that correctly models the documented rules.
 
