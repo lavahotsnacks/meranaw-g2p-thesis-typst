@@ -16,6 +16,8 @@ The pipeline was evaluated against a 200-word gold standard (Chapter 3). The Hea
 
 == Quantitative Results
 
+Table 4.1 presents the evaluation results by annotation category, sorted by frequency.
+
 #figure(
   caption: [Evaluation results by annotation category for the 200-word gold standard, sorted by frequency. The horizontal rule separates entries the system transcribed correctly from annotated entries.],
   table(
@@ -121,7 +123,7 @@ Five entries were marked as uncertain and one as non-lexical. All six were accep
       (8, 4.0, [i_a #sym.arrow.r iya (glide y)], [hiatus.yaml]),
       (5, 2.5, [o_a #sym.arrow.r owa (glide w)], [hiatus.yaml]),
       (3, 1.5, [i_o #sym.arrow.r iyo (glide y)], [hiatus.yaml]),
-      (1, 0.5, [z #sym.arrow.r s' (ejective fricative)], [conventions.tsv]),
+      (1, 0.5, [z #sym.arrow.r s' (heavy fricative)], [conventions.tsv]),
     )
     stack(
       spacing: 0.45em,
@@ -242,7 +244,7 @@ Three limitations:
 
 First, the glottal rules could not be tested on the main sample (the source dataset omits circumflex vowels). The standalone test with five attested words confirmed function, but this is not a population-level validation.
 
-Second, the pipeline supports optional rules that produce multiple branches, but no words triggered branching; that infrastructure was not evaluated.
+Second, branching behavior under optional rules could not be assessed on this sample.
 
 Third, the diphthong process was identified through expert feedback post-evaluation, not anticipated during design. Its absence from published literature meant it could not have been encoded at the outset. Encoding it requires only three YAML rules with no architectural changes.
 
