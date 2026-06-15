@@ -83,11 +83,11 @@
 
 *Regular Relation.* A mapping between two formal languages computable by a finite-state transducer. In this study, the G2P mapping from Meranaw text to phonemic transcription is treated as a regular relation. [defined in §2.1]
 
-*Rewrite Rule.* A formal specification of the form α → β / λ _ ρ, meaning α is replaced by β when preceded by context λ and followed by context ρ. In this study, phonological rules from published literature are expressed as rewrite rules and compiled by cdrewrite. [defined in §2.1 and §3.4]
+*Rewrite Rule.* A formal specification of the form `α → β / λ _ ρ`, meaning α is replaced by β when preceded by context λ and followed by context ρ. In this study, phonological rules from published literature are expressed as rewrite rules and compiled by cdrewrite. [defined in §2.1 and §3.4]
 
 *Schwa.* The mid-central vowel /ə/, written as "e" in the Lobel and Riwarung orthography. One of four phonemic vowels in Meranaw. [defined in §1.1 and §2.3]
 
-*Sigma (Σ) / Sigma-star (Σ*).* Sigma is the universal alphabet containing every character the system may encounter. Sigma-star is the set of all possible strings over sigma (Kleene closure). In this study, sigma-star is a required argument to cdrewrite. [defined in §3.4]
+*Sigma (Σ) / Sigma-star (`Σ*`).* Sigma is the universal alphabet containing every character the system may encounter. Sigma-star is the set of all possible strings over sigma (Kleene closure). In this study, sigma-star is a required argument to cdrewrite. [defined in §3.4]
 
 *Text-to-Speech (TTS).* A technology that converts written text into spoken audio. In this study, TTS is a downstream application that depends on G2P conversion. [defined in §1.1]
 
