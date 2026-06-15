@@ -13,9 +13,17 @@ This chapter describes the conceptual framework, system architecture, materials,
 
 == Research Design
 
-This study uses a developmental-evaluative design: a computational artifact is built and validated against an expert-reviewed gold standard. The methodology is documented for reproducibility from published literature. The methodology is developmental-evaluative; the primary methods are finite-state transducer compilation, stratified sampling, and expert validation.
+This study uses a developmental-evaluative design: a computational artifact is built and validated against an expert-reviewed gold standard. The methodology is documented for reproducibility from published literature. The methodology is developmental-evaluative; the primary methods are finite-state transducer compilation, stratified sampling, and expert validation. A developmental-evaluative design was chosen because the study produces a computational artifact and validates it, rather than testing a hypothesis (experimental), cataloging phenomena (descriptive), or designing for generalizability (design science). The design separates construction from evaluation: the FST pipeline was built from published rules, then independently evaluated against an expert-validated gold standard.
 
-The system uses a rule-based finite-state transducer approach implemented with Pynini @gorman_pynini_2016 (wrapping OpenFST @allauzen_openfst_2007). Rationale appears in Chapter 2.
+The system uses a rule-based finite-state transducer approach implemented with Pynini @gorman_pynini_2016 (wrapping OpenFST @allauzen_openfst_2007). Rationale appears in Chapter 2. The implementation uses Python 3.14.3, Pynini 2.1.7, OpenFst (bundled with Pynini 2.1.7), and NLTK 3.9.4 for data cleaning.
+
+== Research Locale
+
+The study was conducted at Mindanao State University, Marawi City, Lanao del Sur. Portions of the manuscript were written on campus and at the author's residence in Barimbingan, Ditsaan-Ramain, Lanao del Sur. Expert validation sessions took place at the validator's office in the English Department, College of Social Sciences and Humanities, Mindanao State University. The validator completed the review at her own time and pace. All materials (published literature and the digitized lexicon) were obtained through document review and institutional agreements.
+
+== Development Methodology
+
+The system was built through iterative development. Each pipeline phase was compiled and tested individually on known words from Lobel and Riwarung (2009, 2011) before composing it with preceding phases. Errors were traced and rules refined before proceeding to the next phase. Two mid-course corrections occurred during development. The apostrophe-to-glottal rule was disabled after inspection revealed inconsistent apostrophe usage in the source dataset. The schwa epenthesis rules were disabled after published descriptions proved insufficient to define precise epenthesis conditions. The full pipeline was recompiled and retested after each modification.
 
 == Conceptual Framework
 
@@ -110,7 +118,7 @@ The system was evaluated by comparing its transcriptions against a 200-word gold
 
 === Gold Standard Construction
 
-The sample was drawn from the cleaned lexicon (~4,700 entries) through stratified bigram-frequency sampling. Each word was decomposed into bigrams (two-character sequences) and scored by the frequency of its rarest bigram across the full lexicon (a word whose rarest bigram appears once scores 1). Words were divided into three equal strata by rarity: Rare (scores 1 to 108), Medium (108 to 161), and Common (161 to 638). Sampling drew 67, 67, and 66 words, totaling 200, with random seed 42 for reproducibility.
+The sample was drawn from the cleaned lexicon (~4,700 entries) through stratified bigram-frequency sampling. Each word was decomposed into bigrams (two-character sequences) and scored by the frequency of its rarest bigram across the full lexicon (a word whose rarest bigram appears once scores 1). Words were divided into three equal strata by rarity: Rare (scores 1 to 108), Medium (108 to 161), and Common (161 to 638). Sampling drew 67, 67, and 66 words, totaling 200, with random seed 42 for reproducibility. A sample size of 200 was chosen to balance coverage against the expert's review workload. At 4.2 percent of the cleaned lexicon (4,741 entries), the sample captures the most frequent orthographic patterns while remaining feasible for single-expert validation. Stratified bigram-frequency sampling was chosen over simple random sampling to ensure both rare and common orthographic patterns were represented, reducing the risk of evaluating only high-frequency word forms.
 
 === Expert Validation Protocol
 
