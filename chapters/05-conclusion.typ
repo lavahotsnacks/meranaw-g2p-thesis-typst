@@ -70,13 +70,13 @@ The recommendations are divided into practical actions for the current system an
 
 === Future Research
 
-*Sentence-level phonology.* The current system processes words in isolation. Extending the transducer to connected speech would move the system from word-level to sentence-level capability.
+*Sentence-level phonology.* The current system processes words in isolation. Extending the transducer to connected speech would move the system from word-level to sentence-level capability. (Addresses the word-level scope of the current system.)
 
-*Loanword processing.* Words borrowed from non-native languages often violate Meranaw phonotactics. A dedicated loanword module, applied before native rules, would handle these systematically rather than relying on the exception dictionary.
+*Loanword processing.* Words borrowed from non-native languages often violate Meranaw phonotactics. A dedicated loanword module, applied before native rules, would handle these systematically rather than relying on the exception dictionary. (Addresses the exception dictionary's limited coverage of non-standard forms.)
 
-*Probabilistic disambiguation for legacy orthography.* Texts written before the Lobel and Riwarung orthography do not explicitly mark heavy consonants. Activating the ambiguous consonant branching rules and adding a language model to rank candidate pronunciations would extend the system to older texts.
+*Probabilistic disambiguation for legacy orthography.* Texts written before the Lobel and Riwarung orthography do not explicitly mark heavy consonants. Activating the ambiguous consonant branching rules and adding a language model to rank candidate pronunciations would extend the system to older texts. (Addresses the single-path limitation; would also test the unevaluated branching infrastructure.)
 
-*Integration with speech data.* The Philippine Languages Database #cite(<guevara_philippine_2024>, form: "author") provides speech recordings for several Philippine languages. The G2P system can serve as the pronunciation component for Meranaw TTS and ASR if such data become available.
+*Integration with speech data.* The Philippine Languages Database #cite(<guevara_philippine_2024>, form: "author") provides speech recordings for several Philippine languages. The G2P system can serve as the pronunciation component for Meranaw TTS and ASR if such data become available. (Addresses the reliance on written-only evaluation; speech data would enable phonetic-level validation.)
 
 The completion of the first G2P system for Meranaw marks the language's entry into the computational speech technology ecosystem. With a working pronunciation model, Meranaw can now progress from linguistic documentation to practical language tools. The system's architecture, deliberately language-agnostic, provides a template for other Philippine and Austronesian languages that wait at the same threshold.
 
