@@ -44,7 +44,7 @@ The evaluation (Objective 4) compares the system's output against a stratified g
 
 The system maps a Meranaw word to a phoneme string. The input alphabet covers all orthographic characters: 26 lowercase letters, uppercase variants, the apostrophe, and four circumflex vowels. The output alphabet covers the 24 Meranaw phonemes documented by Lobel and Riwarung (2011). Two boundary markers (\[BOS\] and \[EOS\]) form the universal alphabet, enabling word-boundary context references in rules.
 
-Compilation uses Pynini's context-dependent rewrite compiler (cdrewrite), which implements the replace operator of #cite(<karttunen_replace_1995>, form: "author"). A rewrite rule takes the form "change X to Y when X appears between a left context and a right context." Before compilation, sigma (the set of all characters) and sigma-star (all possible strings) are defined. cdrewrite takes four arguments: the mapping, the left context, the right context, and sigma-star. Regular relations are closed under composition @mohri_finite-state_1997, so composing any number of transducers produces another transducer.
+Compilation uses Pynini's context-dependent rewrite compiler (cdrewrite), which implements the replace operator of #cite(<karttunen_replace_1995>, form: "author"). A rewrite rule takes the form "change X to Y when X appears between a left context and a right context." Before compilation, sigma (the set of all characters) and sigma-star (all possible strings) are defined. cdrewrite takes four arguments: the mapping, the left context, the right context, and sigma-star.
 
 == Materials
 
