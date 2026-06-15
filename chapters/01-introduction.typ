@@ -54,7 +54,7 @@ To design, implement, and evaluate a rule-based grapheme-to-phoneme conversion s
 
 - To synthesize the relevant linguistic aspects of Meranaw language
 - To formulate the G2P mapping rules for the Meranaw language
-- To implement the formulated G2P rules into a finite state transducer system
+- To implement the formulated G2P rules into a finite-state transducer (FST) system
 - To evaluate the developed FST-based Meranaw G2P system
 
 == Significance of the Study
@@ -67,7 +67,7 @@ Speech technology developers working on TTS and ASR for Austronesian languages b
 
 == Scope and Limitation
 
-This study covers word-level grapheme-to-phoneme conversion for Meranaw. The system accepts a word in the modern orthography established by #cite(<lobel_maranao_2009>, form: "author"). The system handles phonological processes: mapping written symbols to their corresponding sound symbols and applying context-sensitive sound changes. The output is a phonemic transcription in IPA. The system uses a rule-based approach. Evaluation is conducted against a representative sample of Meranaw words validated by a linguistic expert. Performance is measured by comparing the system's output to reference transcriptions.
+This study covers word-level grapheme-to-phoneme conversion for Meranaw. The system accepts a word in the modern orthography established by #cite(<lobel_maranao_2009>, form: "author"). The system handles phonological processes: mapping written symbols to their corresponding sound symbols and applying context-sensitive sound changes. The output is a phonemic transcription in the International Phonetic Alphabet (IPA). The system uses a rule-based approach. Evaluation is conducted against a representative sample of Meranaw words validated by a linguistic expert. Performance is measured by comparing the system's output to reference transcriptions.
 
 This study excludes some areas. Sentence-level grapheme-to-phoneme conversion, such as how pronunciation changes when words meet in connected speech, is not accounted for. Output is limited to the phonemic level and does not include fine phonetic detail. The system operates on the surface spelling of each word.
 
