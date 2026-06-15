@@ -81,7 +81,7 @@ All 26 uppercase ASCII letters and four uppercase circumflex vowels (Â, Ê, Î,
 
 === Phase 2: Digraph and Core Phoneme Mapping
 
-Six context-free mappings apply everywhere. Three encode the heavy consonant contrast @lobel_maranao_2009: "ph" maps to /p'/, "th" to /t'/, and "kh" to /k'/. "z" maps to /s'/, "ng" to /ŋ/, and "e" to /ə/, consistent with the four-vowel system @lobel_maranao_2011 @lobel_philippine_2013. All six compile into one transducer with no internal ordering dependency.
+Six context-free mappings apply everywhere. Three encode the heavy consonant contrast @lobel_maranao_2009: "ph" maps to /p'/, "th" to /t'/, and "kh" to /k'/. "z" maps to /s'/, "ng" to /ŋ/, and "e" to /ə/, consistent with the four-vowel system @lobel_maranao_2011 @lobel_philippine_2013. All six compile into one transducer with no internal ordering dependency. The six rules are stored in two TSV files for organizational clarity (digraphs.tsv for the heavy-consonant digraphs and conventions.tsv for the remaining mappings) and composed into a single transducer.
 
 === Phase 3: Word-Final Glottal Stop Resolution
 
