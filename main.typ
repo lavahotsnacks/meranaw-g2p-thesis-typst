@@ -43,6 +43,6 @@
 #if meta.page.page_break_between_chapters { pagebreak() }
 #bibliography("reference.bib", style: "./" + guide.csl + ".csl", title: "References")
 
-// #if meta.page.page_break_between_chapters { pagebreak() }
-// #set heading(numbering: none)
-// #include "chapters/06-appendices.typ"
+#if meta.page.page_break_between_chapters { pagebreak() }
+#set heading(numbering: none)
+#include "chapters/06-appendices.typ"
