@@ -242,11 +242,11 @@ Data-driven G2P requires training data that Meranaw lacks. #cite(<novak_wfst-bas
 
 Three limitations:
 
-First, the glottal rules could not be tested on the main sample (the source dataset omits circumflex vowels). The standalone test with five attested words confirmed function, but this is not a population-level validation.
+First, the glottal rules could not be tested on the main sample (the source dataset omits circumflex vowels). The standalone test with five attested words confirmed function, but this is not a population-level validation. The 90.7 percent adjusted accuracy therefore reflects system performance on 23 of 24 phonemes; the glottal stop remains verified separately but not sampled from the evaluation corpus.
 
-Second, branching behavior under optional rules could not be assessed on this sample.
+Second, branching behavior under optional rules could not be assessed on this sample. This does not affect the reported accuracy, which was measured on deterministic output, but means that ambiguous-rule disambiguation remains untested.
 
-Third, the diphthong process was identified through expert feedback post-evaluation, not anticipated during design. Its absence from published literature meant it could not have been encoded at the outset. Encoding it requires only three YAML rules with no architectural changes.
+Third, the diphthong process was identified through expert feedback post-evaluation, not anticipated during design. Its absence from published literature meant it could not have been encoded at the outset. The 4.5 percent of the sample affected by this missing rule means the 90.7 percent adjusted accuracy undercounts system errors: nine words reflect a missing rule rather than an incorrect one. Encoding it requires only three additional YAML rules with no architectural changes.
 
 #bibliography-guard()
 
