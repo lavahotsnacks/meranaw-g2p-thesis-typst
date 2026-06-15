@@ -126,6 +126,10 @@ The Lobel and Riwarung orthography is deliberately shallow @lobel_maranao_2009. 
 
 == Synthesis
 
-The literature establishes that FST theory is the appropriate formalism for context-sensitive phonological rules, no existing G2P system covers Meranaw, and the language's rules are described in detail. What is missing is not knowledge but execution.
+The three bodies of literature converge on a single gap. FST theory establishes that ordered context-sensitive rewrite rules define regular relations compilable into a single transducer @kaplan_regular_1994 @karttunen_replace_1995, and Pynini and OpenFst provide the implementation @gorman_pynini_2016 @allauzen_openfst_2007. Existing G2P approaches demonstrate that both rule-based and data-driven methods achieve high accuracy for languages with documented phonology @mortensen_epitran_2018 @aquino_g2p_2019, but data-driven methods require training data that Meranaw lacks @hammond_low-resource_2023. Meranaw's phonological rules are documented in detail @lobel_maranao_2009 @lobel_maranao_2011 but remain in prose for human readers.
+
+No G2P system covers Meranaw. The language has a shallow orthography, documented phonological rules, and no training data. A rule-based FST approach is the appropriate choice: it requires only the published descriptions, not a pronunciation lexicon. What is missing is not knowledge but execution. The documented rules have not been formalized into rewrite notation, compiled into transducers, or composed into a verifiable pipeline.
+
+This study addresses that gap by building the first executable G2P system for Meranaw. The three themes map to the research objectives: the phonological rules are synthesized from the literature (Objective 1), translated into rewrite notation (Objective 2), compiled into a finite-state transducer pipeline (Objective 3), and evaluated against reference transcriptions (Objective 4).
 
 #bibliography-guard()
