@@ -96,7 +96,7 @@ Three entries received corrections where the input was valid but the output diff
   ),
 )
 
-For _philian_, the hiatus rule inserted /y/ between _i_ and _a_, but the expert considers glide insertion incorrect here. For _ripolyo_, the hiatus rule did not insert a glide before /o/ where the expert expects one. For _shosorot_, the initial fricative reflects an orthographic convention mismatch between the source dataset and the modern orthography; the expert maps it to /z/.
+For _philian_, the hiatus rule inserted /y/ between _i_ and _a_, but the expert considers glide insertion incorrect here. For _ripolyo_, the hiatus rule did not insert a glide before /o/ where the expert expects one. For _shosorot_, the initial fricative reflects an orthographic convention mismatch between the source dataset and the Lobel and Riwarung orthography; the expert maps it to /z/.
 
 === Uncertain and Non-lexical Entries
 

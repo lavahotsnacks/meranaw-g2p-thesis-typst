@@ -36,7 +36,7 @@ The recommendations are divided into practical actions for the current system an
 
 *Populate the exception dictionary.* The expert marked three entries (philian, ripolyo, shosorot) where the system output differed from the expected transcription despite valid input. These can be added to the exception dictionary for direct lookup while rule refinements are investigated.
 
-*Verify the apostrophe-to-glottal rule.* The rule mapping the apostrophe to /ʔ/ was disabled due to source dataset limitations. With a validated set of attested words using the apostrophe in the modern orthography, this rule can be activated and tested.
+*Verify the apostrophe-to-glottal rule.* The rule mapping the apostrophe to /ʔ/ was disabled due to source dataset limitations. With a validated set of attested words using the apostrophe in the Lobel and Riwarung orthography, this rule can be activated and tested.
 
 === Future Research
 
@@ -44,7 +44,7 @@ The recommendations are divided into practical actions for the current system an
 
 *Loanword processing.* Words borrowed from non-native languages often violate Meranaw phonotactics. A dedicated loanword module, applied before native rules, would handle these systematically rather than relying on the exception dictionary.
 
-*Probabilistic disambiguation for legacy orthography.* Texts written before the Lobel and Riwarung orthographic reform do not explicitly mark heavy consonants. Activating the ambiguous consonant branching rules and adding a language model to rank candidate pronunciations would extend the system to older texts.
+*Probabilistic disambiguation for legacy orthography.* Texts written before the Lobel and Riwarung orthography do not explicitly mark heavy consonants. Activating the ambiguous consonant branching rules and adding a language model to rank candidate pronunciations would extend the system to older texts.
 
 *Integration with speech data.* The Philippine Languages Database #cite(<guevara_philippine_2024>, form: "author") provides speech recordings for several Philippine languages. The G2P system can serve as the pronunciation component for Meranaw text-to-speech and automatic speech recognition if such data become available.
 

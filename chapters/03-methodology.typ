@@ -46,7 +46,7 @@ The study used three materials: published linguistic descriptions as rule source
 
 === Rule Sources
 
-Phonological rules were drawn from Lobel and Riwarung @lobel_maranao_2009 @lobel_maranao_2011 (heavy consonant contrast, modern digraph orthography, word-final glottal stop resolution), Lobel @lobel_philippine_2013 (phonological reanalysis), Kaufman @kaufman_grammar_2010 (clitic pronouns, apostrophe as glottal marker), and Aragon @aragon_grammar_2023 (vowel inventory, orthographic conventions).
+Phonological rules were drawn from Lobel and Riwarung @lobel_maranao_2009 @lobel_maranao_2011 (heavy consonant contrast, the Lobel and Riwarung orthography, word-final glottal stop resolution), Lobel @lobel_philippine_2013 (phonological reanalysis), Kaufman @kaufman_grammar_2010 (clitic pronouns, apostrophe as glottal marker), and Aragon @aragon_grammar_2023 (vowel inventory, orthographic conventions).
 
 === Lexical Dataset
 

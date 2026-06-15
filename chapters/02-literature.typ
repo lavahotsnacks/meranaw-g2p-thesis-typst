@@ -106,7 +106,7 @@ Meranaw has "one of the richest morphologies of any Philippine language" @lobel_
 
 #cite(<kaufman_grammar_2010>, form: "author") analyzed clitic pronouns in Maranao. Clitics appear in second position; Maranao distinguishes three pronoun cases (nominative, genitive, oblique), each mixing clitic and free forms. #cite(<lobel_philippine_2013>, form: "author") confirmed the four-vowel system and heavy consonant inventory with comparative evidence from Maguindanaon and Iranun.
 
-#cite(<aragon_grammar_2023>, form: "author") produced a grammar sketch confirming two coexisting orthographic systems: the 20-letter system (dictionaries and literacy materials, derived from #cite(<mckaughan_maranao_1996>, form: "author")) and the four-vowel digraph system ("ph," "th," "kh," "z") used by native writers. "No dictionaries, grammar, or instruction books have ever been written in this writing system" @aragon_grammar_2023, although it more closely reflects the phonological system.
+#cite(<aragon_grammar_2023>, form: "author") produced a grammar sketch confirming two coexisting orthographic systems: the 20-letter system (dictionaries and literacy materials, derived from #cite(<mckaughan_maranao_1996>, form: "author")) and the Lobel and Riwarung orthography ("ph," "th," "kh," "z") used by native writers. "No dictionaries, grammar, or instruction books have ever been written in this writing system" @aragon_grammar_2023, although it more closely reflects the phonological system.
 
 === Phonotactic Rules Relevant to G2P
 
