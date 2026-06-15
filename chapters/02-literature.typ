@@ -48,7 +48,7 @@ The theoretical framework is mature; the libraries are available. The gap is dom
 
 == Grapheme-to-Phoneme Conversion: Approaches and Systems
 
-Grapheme-to-phoneme conversion has two broad approaches: rule-based (a linguist writes explicit rules) and data-driven (a model learns from word-pronunciation pairs). Rule-based systems need linguistic descriptions but no training data; data-driven systems need training data but no hand-written rules.
+Grapheme-to-Phoneme conversion has two broad approaches: rule-based (a linguist writes explicit rules) and data-driven (a model learns from word-pronunciation pairs). Rule-based systems need linguistic descriptions but no training data; data-driven systems need training data but no hand-written rules.
 
 === Rule-Based Approaches
 
