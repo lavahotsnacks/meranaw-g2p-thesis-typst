@@ -16,10 +16,10 @@ The pipeline was evaluated against a 200-word gold standard (Chapter 3). The Hea
 
 == Quantitative Results
 
-Table 4.1 presents the evaluation results by annotation category, sorted by frequency.
+Table 4.1 presents the evaluation results by annotation category.
 
 #figure(
-  caption: [Evaluation results by annotation category for the 200-word gold standard, sorted by frequency. The horizontal rule separates entries the system transcribed correctly from annotated entries.],
+  caption: [Evaluation results by annotation category for the 200-word gold standard. The horizontal rule separates entries the system transcribed correctly from annotated entries.],
   table(
     columns: (auto, auto, auto),
     [*Category*], [*Count*], [*Percentage*],
@@ -109,7 +109,7 @@ Five entries were marked as uncertain and one as non-lexical. All six were accep
 === Firing Statistics
 
 #figure(
-  caption: [Rule firing frequency across the 200-word gold standard (n = 200). The schwa mapping is the most active rule, firing in more than a third of all words. Glottal resolution rules were tested separately (the sample contained no circumflex vowels).],
+  caption: [Rule firing frequency across the 200-word gold standard (n = 200). The schwa mapping is the most active rule. Glottal resolution rules were tested separately (the sample contained no circumflex vowels).],
   {
     set text(size: 9pt)
     let max-pct = 34.5
@@ -220,11 +220,11 @@ The four specific objectives are addressed. Phonological rules were identified f
 
 === Interpretation
 
-The 87.5 percent accuracy (90.7 percent adjusted) reflects correct rule encoding and composition ordering. In a rule-based FST, high accuracy does not indicate overfitting. Composing transducers always produces another transducer @mohri_finite-state_1997, so a correctly composed pipeline produces correct output for every input it is designed to handle.
+The 87.5 percent accuracy reflects correct rule encoding and composition ordering. In a rule-based FST, high accuracy does not indicate overfitting. Composing transducers always produces another transducer @mohri_finite-state_1997, so a correctly composed pipeline produces correct output for every input it is designed to handle.
 
 The error profile supports this. Of 25 annotated entries, 9 are a previously undocumented phonological process, 7 are data quality issues, and 3 are rule refinements. An error profile this narrow is consistent with a system that correctly models the documented rules.
 
-Three converging lines of evidence: the quantitative results (WER 12.5 percent, adjusted 9.3 percent), the per-category error breakdown (pipeline errors are few and specific), and the trace walkthroughs (rule ordering is mathematically enforced). All point to the same finding.
+Three converging lines of evidence: the quantitative results, the per-category error breakdown, and the trace walkthroughs. All point to the same finding.
 
 === Connection to Literature
 
@@ -242,11 +242,11 @@ Data-driven G2P requires training data that Meranaw lacks. #cite(<novak_wfst-bas
 
 Three limitations:
 
-First, the glottal rules could not be tested on the main sample (the source dataset omits circumflex vowels). The standalone test with five attested words confirmed function, but this is not a population-level validation. The 90.7 percent adjusted accuracy therefore reflects system performance on 23 of 24 phonemes; the glottal stop remains verified separately but not sampled from the evaluation corpus.
+First, the glottal rules could not be tested on the main sample (the source dataset omits circumflex vowels). The standalone test with five attested words confirmed function, but this is not a population-level validation. The accuracy figure therefore covers 23 of 24 phonemes; the glottal stop is separately verified.
 
-Second, branching behavior under optional rules could not be assessed on this sample. This does not affect the reported accuracy, which was measured on deterministic output, but means that ambiguous-rule disambiguation remains untested.
+Second, branching behavior under optional rules could not be assessed. The reported accuracy is unaffected (deterministic output), but ambiguous-rule disambiguation remains untested.
 
-Third, the diphthong process was identified through expert feedback post-evaluation, not anticipated during design. Its absence from published literature meant it could not have been encoded at the outset. The 4.5 percent of the sample affected by this missing rule means the 90.7 percent adjusted accuracy undercounts system errors: nine words reflect a missing rule rather than an incorrect one. Encoding it requires only three additional YAML rules with no architectural changes.
+Third, the diphthong process was identified through expert feedback post-evaluation, not anticipated during design. Its absence from published literature meant it could not have been encoded at the outset. The 4.5 percent of the sample affected means the adjusted accuracy undercounts system errors: nine words reflect a missing rule rather than an incorrect one.
 
 #bibliography-guard()
 
