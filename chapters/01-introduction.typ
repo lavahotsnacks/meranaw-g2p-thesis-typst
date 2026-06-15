@@ -52,10 +52,10 @@ To design, implement, and evaluate a rule-based grapheme-to-phoneme conversion s
 
 === Specific objectives
 
-- To synthesize the relevant linguistic aspects of Meranaw language
-- To formulate the G2P mapping rules for the Meranaw language
-- To implement the formulated G2P rules into a finite-state transducer (FST) system
-- To evaluate the developed FST-based Meranaw G2P system
+- To identify and synthesize the phonological rules governing Meranaw grapheme-to-phoneme conversion
+- To formalize the identified rules into rewrite notation as context-free mappings and context-sensitive rewrite rules
+- To compile the formalized rules into a finite-state transducer pipeline
+- To evaluate the system against an expert-validated gold standard
 
 == Significance of the Study
 
