@@ -19,7 +19,7 @@ The system uses a rule-based finite-state transducer approach implemented with P
 
 == Research Locale
 
-The study was conducted primarily at Mindanao State University, Marawi City, Lanao del Sur. As a laptop-based project, portions of the manuscript were written at various locations. Expert validation sessions took place at the validator's office in the English Department, College of Social Sciences and Humanities, Mindanao State University. The validator completed the review at her own time and pace. All materials (published literature and the digitized lexicon) were obtained through document review and institutional agreements.
+The study was conducted primarily at Mindanao State University, Marawi City, Lanao del Sur. As a laptop-based project, portions of the manuscript were written at various locations. The expert validator was consulted at her desk in the English Department, College of Social Sciences and Humanities, Mindanao State University. She completed the review independently, on her own time and at her own location. All materials (published literature and the digitized lexicon) were obtained through document review and institutional agreements.
 
 == Development Methodology
 
