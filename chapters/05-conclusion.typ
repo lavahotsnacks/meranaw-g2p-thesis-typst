@@ -36,27 +36,25 @@ Fourth, the system was evaluated against expert-validated reference transcriptio
 
 === Theoretical Implications
 
-This study confirms that the FST formalization of phonology #cite(<kaplan_regular_1994>, form: "author") #cite(<karttunen_replace_1995>, form: "author") is not only theoretically sound but practically sufficient for implementing a complete phonological system. The cascade of five composed transducers handled context-free, context-sensitive, and cascading rules without hand-coded FST transitions. The pipeline architecture provides empirical support for the claim that any set of ordered rewrite rules can be compiled into a single verifiable regular relation.
+This study demonstrates that a multi-phase FST cascade can encode a complete phonological system without hand-coded transitions between phases. Each phase in the five-phase pipeline was independently verifiable, and composition preserved determinism across all phases. This supports the broader claim that FST-based phonology scales from theoretical formulation to full-language implementation through systematic composition.
 
 === Practical Implications
 
-The system provides the first computational G2P module for Meranaw, enabling future development of TTS and ASR applications. For the language community, the system can serve as a pronunciation reference in dictionaries, literacy materials, and language learning tools. For NLP practitioners, the rule-based approach demonstrates that low-resource languages with documented phonology do not require large training datasets to build functional G2P systems. The parser, compiler, and pipeline architecture are language-agnostic and can be adapted to related Philippine and Austronesian languages.
+For NLP practitioners, the rule-based approach demonstrates that low-resource languages with documented phonology can build functional G2P systems without requiring large training datasets or speech corpora. The system provides a template for languages that have linguistic documentation but lack the digital resources necessary for data-driven approaches.
 
 === Methodological Implications
 
-The study demonstrates a replicable methodology for building G2P systems for low-resource languages: extract rules from published descriptions, formalize them as rewrite rules, compile into FSTs, compose into a pipeline, and evaluate against an expert-validated gold standard. The stratified bigram-frequency sampling approach ensured evaluation coverage of both rare and common orthographic patterns, providing a template for constructing gold standards when exhaustive validation is impractical.
+The study contributes a replicable methodology for constructing G2P evaluation resources for under-documented languages. The stratified bigram-frequency sampling approach ensured that both rare and common orthographic patterns were represented in the evaluation sample. The expert validation protocol, where a native speaker with linguistic expertise reviews each transcription alongside orthographic and semantic context, provides a template for evaluating systems in languages without existing pronunciation dictionaries.
 
 == Limitations
 
-The study has four limitations that affect the interpretation of its conclusions.
+The study has three limitations that affect the interpretation of its conclusions.
 
 First, the glottal resolution rules could not be tested on the main evaluation sample because the source dataset omits circumflex vowels. While the standalone verification confirmed their function, the conclusion that the system correctly implements all documented rules rests on separate evidence for one of five pipeline phases.
 
 Second, the expert validation relied on a single reviewer. This limits confidence in the accuracy conclusions: inter-reviewer agreement could not be assessed, and individual-judgment variance remains unknown. Replication with additional reviewers would strengthen the conclusions.
 
 Third, the diphthong resolution process was identified after evaluation. The conclusion that the pipeline correctly encodes the documented rules holds, but the evaluation also demonstrates that published documentation may not fully describe a language's phonology. Rule-based systems should be paired with expert validation to surface undocumented processes.
-
-Fourth, the pipeline produces a single deterministic output per word. The system does not model pronunciation variation across dialects or speakers. The accuracy conclusions apply to the standard documented in the literature, not to all spoken variants of Meranaw.
 
 The recommendations are divided into practical actions for the current system and directions for future research.
 
@@ -78,7 +76,7 @@ The recommendations are divided into practical actions for the current system an
 
 *Integration with speech data.* The Philippine Languages Database #cite(<guevara_philippine_2024>, form: "author") provides speech recordings for several Philippine languages. The G2P system can serve as the pronunciation component for Meranaw TTS and ASR if such data become available. (Addresses the reliance on written-only evaluation; speech data would enable phonetic-level validation.)
 
-The completion of the first G2P system for Meranaw marks the language's entry into the computational speech technology ecosystem. With a working pronunciation model, Meranaw can now progress from linguistic documentation to practical language tools. The system's architecture, deliberately language-agnostic, provides a template for other Philippine and Austronesian languages that wait at the same threshold.
+The completion of this G2P system for Meranaw marks the language's entry into the computational speech technology ecosystem. With a working pronunciation model, Meranaw can now progress from linguistic documentation to practical language tools. The system's architecture, deliberately language-agnostic, provides a template for other Philippine and Austronesian languages that wait at the same threshold.
 
 #bibliography-guard()
 
