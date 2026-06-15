@@ -26,7 +26,7 @@ The Philippines has 170 indigenous languages, and only few have received computa
 Meranaw, a language spoken by over one million people in Lanao del Sur, Mindanao, has long had linguistic documentation. The language features a schwa vowel /ə/ (written as "e") and a contrast between plain and heavy obstruent consonants. #cite(<lobel_maranao_2009>, form: "author") documented this contrast identifying the ejective consonants /k'/, /p'/, /t'/, and /s'/. Some rules are context-sensitive, applying only when specific sounds surround them. Others are cascading, where one rule must complete before the next runs because the output of the first feeds the input of the second.
 
 
-Despite the body of linguistic documentation, no computational G2P system exists for the Meranaw language. As a result, Meranaw remains excluded from the speech technology ecosystem that other Philippine languages have begun to enter. Without a G2P system, the development of TTS and automatic speech recognition (ASR) applications for Meranaw cannot proceed.
+Despite the body of linguistic documentation, no computational G2P system exists for the Meranaw language. As a result, Meranaw remains excluded from the speech technology ecosystem that other Philippine languages have begun to enter. Without a G2P system, the development of TTS and ASR applications for Meranaw cannot proceed.
 
 
 This study addresses this gap by building the first executable G2P system for Meranaw. The system encodes phonological rules documented by linguists into a verifiable computational model, taking a Meranaw word as input and producing its phonemic transcription as output. By providing this missing component, the system establishes the foundation necessary for future TTS and ASR development in Meranaw.
@@ -54,7 +54,7 @@ The Meranaw people benefit the most from this study. No computational tool exist
 
 Researchers, including NLP practitioners and students working on similar projects, benefit from this study. The system is the first computational tool for a Mindanao language or a language of the Moro ethnolinguistic group. Philippine NLP tools are concentrated on Tagalog, Cebuano, and Hiligaynon. Researchers working on other languages must build pronunciation systems from scratch. The system and the study serve as a reference to a rule-based approach. The documented methodology lowers the barrier for researchers tackling similar G2P problems for other low-resource languages.
 
-Speech technology developers working on TTS and ASR for Austronesian languages benefit from this study. They gain a prerequisite component that did not previously exist for Meranaw. Text-to-Speech and automatic speech recognition systems need a G2P module to convert written text into pronunciation data. Without it, speech technology cannot start. The system provides the missing layer and enables development of future Meranaw speech applications.
+Speech technology developers working on TTS and ASR for Austronesian languages benefit from this study. They gain a prerequisite component that did not previously exist for Meranaw. TTS and ASR systems need a G2P module to convert written text into pronunciation data. Without it, speech technology cannot start. The system provides the missing layer and enables development of future Meranaw speech applications.
 
 == Scope and Limitation
 
