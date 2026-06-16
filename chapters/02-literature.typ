@@ -8,7 +8,7 @@
 
 = Review of Related Literature
 
-This chapter reviews two bodies of literature: existing G2P approaches and Philippine applications (2.1), and Meranaw phonology and orthography (2.2). Section 2.3 synthesizes these themes to identify the gap. The theoretical foundation for FST-based G2P is presented in Chapter 3.
+This chapter reviews existing G2P approaches and Philippine applications, and Meranaw phonology and orthography, then synthesizes these themes to identify the gap. The theoretical foundation for FST-based G2P is presented in Chapter 3.
 
 == Grapheme-to-Phoneme Conversion: Approaches and Systems
 

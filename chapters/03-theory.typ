@@ -9,7 +9,7 @@
 
 = Theoretical Framework
 
-This chapter presents the finite-state transducer theory that underpins the G2P system (3.1--3.4), explains why FSTs are appropriate for Meranaw (3.5), and maps the theoretical principles to the study's design through the conceptual framework (3.6).
+This chapter presents the finite-state transducer theory underpinning the G2P system, explains why FSTs are appropriate for Meranaw, and maps the theoretical principles to the study's design through the conceptual framework.
 
 == Finite-State Transducers
 

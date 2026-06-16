@@ -8,7 +8,7 @@
 
 = Methodology
 
-This chapter describes the conceptual framework, system architecture, materials, five-phase G2P pipeline, and evaluation protocol against a 200-word expert-validated gold standard.
+This chapter describes the system architecture, materials, five-phase G2P pipeline, and evaluation protocol against a 200-word expert-validated gold standard.
 
 == Research Design
 
