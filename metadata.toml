@@ -32,3 +32,5 @@ page_break_between_chapters = true
 chapter_heading_two_line = true
 chapter_number_format = "I"
 line_spacing = 2.0
+first_line_indent = 0.5
+first_line_indent_all = true

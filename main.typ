@@ -1,4 +1,4 @@
-#import "lib/config.typ": meta, styles
+#import "lib/config.typ": meta, styles, first_line_indent
 #import "lib/theme.typ": theme
 #import "lib/cover.typ": cover-page
 #import "lib/context.typ": standalone
@@ -17,11 +17,15 @@
 
 #standalone.update(false)
 #set heading(numbering: none)
+#set par(first-line-indent: 0pt)
 #include "chapters/00-abstract.typ"
+#set par(first-line-indent: first_line_indent)
 
 #pagebreak()
+#set par(first-line-indent: 0pt)
 = Table of Contents
 #outline(depth: 2, title: none)
+#set par(first-line-indent: first_line_indent)
 
 #pagebreak()
 #counter(heading).update(0)
@@ -41,8 +45,12 @@
 #in-chapters.update(false)
 
 #if meta.page.page_break_between_chapters { pagebreak() }
+#set par(first-line-indent: 0pt)
 #bibliography("reference.bib", style: "./" + guide.csl + ".csl", title: "References")
+#set par(first-line-indent: first_line_indent)
 
 #if meta.page.page_break_between_chapters { pagebreak() }
 #set heading(numbering: none)
+#set par(first-line-indent: 0pt)
 #include "chapters/06-appendices.typ"
+#set par(first-line-indent: first_line_indent)

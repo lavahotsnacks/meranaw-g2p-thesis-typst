@@ -1,4 +1,4 @@
-#import "config.typ": meta, styles, line_leading
+#import "config.typ": meta, styles, line_leading, first_line_indent
 
 #let guide = styles.at(meta.thesis.style_guide)
 
@@ -15,7 +15,7 @@
 
   // text
   set text(size: guide.body_size, lang: meta.document.language)
-  set par(justify: true, leading: line_leading)
+  set par(justify: true, leading: line_leading, first-line-indent: first_line_indent)
   set heading(numbering: "1.1")
   show heading.where(level: 1): it => {
     if meta.page.chapter_heading_two_line {

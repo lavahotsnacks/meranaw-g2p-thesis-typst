@@ -22,3 +22,7 @@
 )
 
 #let line_leading = (meta.page.line_spacing - 1) * 1em
+#let first_line_indent = (
+  amount: meta.page.first_line_indent * 1in,
+  all: meta.page.first_line_indent_all,
+)
