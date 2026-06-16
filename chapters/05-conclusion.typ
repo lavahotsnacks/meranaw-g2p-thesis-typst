@@ -16,9 +16,9 @@ The study built the first computational G2P system for Meranaw.
 
 First, the phonological rules governing Meranaw pronunciation were synthesized from published literature into an ordered five-phase framework.
 
-Second, the rules were translated into rewrite notation. Context-free mappings and context-sensitive rules were encoded in TSV and YAML format, each specifying its input, output, left context, and right context.
+Second, the rules were formalized into rewrite notation. Context-free mappings and context-sensitive rules were encoded in TSV and YAML format, each specifying its input, output, left context, and right context.
 
-Third, the rules were compiled into a composed FST pipeline. All five phase transducers were combined into a single deterministic machine through composition.
+Third, the rules were implemented as a composed FST pipeline. All five phase transducers were combined into a single deterministic machine through composition.
 
 Fourth, the system was evaluated against expert-validated reference transcriptions. The evaluation confirmed that the pipeline correctly encodes the documented rules and surfaced an undocumented diphthong resolution process.
 

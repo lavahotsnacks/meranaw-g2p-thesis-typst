@@ -130,6 +130,6 @@ The three bodies of literature converge on a single gap. FST theory establishes 
 
 No G2P system covers Meranaw. The language has a shallow orthography, documented phonological rules, and no training data. A rule-based FST approach is the appropriate choice: it requires only the published descriptions, not a pronunciation lexicon. What is missing is not knowledge but execution. The documented rules have not been formalized into rewrite notation, compiled into transducers, or composed into a verifiable pipeline.
 
-This study addresses that gap by building the first executable G2P system for Meranaw. The three themes map to the research objectives: the phonological rules are synthesized from the literature (Objective 1), translated into rewrite notation (Objective 2), compiled into a finite-state transducer pipeline (Objective 3), and evaluated against reference transcriptions (Objective 4).
+This study addresses that gap by building the first executable G2P system for Meranaw. The three themes map to the research objectives: the phonological rules are synthesized from the literature (Objective 1), formalized into rewrite notation (Objective 2), implemented as an integrated finite-state transducer pipeline (Objective 3), and evaluated against reference transcriptions (Objective 4).
 
 #bibliography-guard()

@@ -216,7 +216,7 @@ For _thaloan_, the digraph mapping (th → t') completes before hiatus resolutio
 
 === Achievement of Research Objectives
 
-The four specific objectives are addressed. Phonological rules were identified from published descriptions (Objective 1), formalized into rewrite notation (Objective 2), compiled into an FST pipeline (Objective 3), and evaluated at 94.0 percent transcription accuracy against a 200-word expert-validated gold standard (Objective 4).
+The four specific objectives are addressed. Phonological rules were identified from published descriptions (Objective 1), formalized into rewrite notation (Objective 2), implemented as an FST pipeline (Objective 3), and evaluated at 94.0 percent transcription accuracy against a 200-word expert-validated gold standard (Objective 4).
 
 === Interpretation
 
