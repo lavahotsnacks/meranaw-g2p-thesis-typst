@@ -45,9 +45,7 @@ Pynini @gorman_pynini_2016 extends OpenFst with Python bindings and grammar comp
 
 The language requires cascading rule order: one rule must finish before the next starts because the output of the first changes what the second sees. Digraph mapping must complete before glottal resolution. Expanding a circumflex vowel (e.g., â to aʔ) creates new vowel adjacencies invisible in the original orthography. If hiatus ran before glottal resolution, it would miss these adjacencies. Composition enforces the order mathematically: each phase compiles into its own FST, and composing them in sequence ensures the cascade applies as defined @lobel_maranao_2009 @lobel_maranao_2011.
 
-`cdrewrite` handles context-sensitivity through left and right context specifications. A rule like "â resolves to aʔ at the end of a word" uses an explicit right context. Rules like "insert w between o and a" use explicit left and right contexts. The function applies the rule only where the contexts match, unlike simple string replacement.
-
-The gap is domain-specific: Meranaw's documented phonological rules @lobel_maranao_2009 @lobel_maranao_2011 have not been formalized into an executable FST pipeline. Prose descriptions cannot be executed by a computer.
+`cdrewrite` handles context-sensitivity through left and right context specifications. A rule like "â resolves to aʔ at the end of a word" uses an explicit right context. Rules like "insert w between o and a" use explicit left and right contexts. The function applies the rule only where the contexts match, unlike simple string replacement. These two properties, cascading rule order and context-sensitive matching, make FSTs the appropriate formalism for encoding Meranaw's phonological rules into an executable system.
 
 == Conceptual Framework
 
