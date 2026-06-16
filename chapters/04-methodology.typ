@@ -1,11 +1,10 @@
 #import "../lib/chapter-setup.typ": apply-setup, apply-standalone, bibliography-guard
-#import "../lib/conceptual-framework.typ": g2p-framework
 
 #apply-setup()
 #show: body => apply-standalone(body)
 
-#context { state("ch-number").update(3) }
-#counter(heading).update(2)
+#context { state("ch-number").update(4) }
+#counter(heading).update(3)
 
 = Methodology
 
@@ -15,7 +14,7 @@ This chapter describes the conceptual framework, system architecture, materials,
 
 This study uses a developmental-evaluative design: a computational artifact is built and validated against an expert-reviewed gold standard. The methodology is documented for reproducibility from published literature. The methodology is developmental-evaluative; the primary methods are FST compilation, stratified sampling, and expert validation. The design was chosen because the study produces an artifact and validates it, rather than testing a hypothesis (experimental), cataloging phenomena (descriptive), or designing for generalizability (design science). Construction and evaluation were separate: the FST pipeline was built from published rules, then independently evaluated.
 
-The system uses a rule-based finite-state transducer approach implemented with Pynini @gorman_pynini_2016 (wrapping OpenFST @allauzen_openfst_2007). Rationale appears in Chapter 2. The implementation uses Python 3.14.3, Pynini 2.1.7, OpenFst (bundled with Pynini 2.1.7), and NLTK 3.9.4 for data cleaning.
+The system uses a rule-based finite-state transducer approach implemented with Pynini @gorman_pynini_2016 (wrapping OpenFST @allauzen_openfst_2007). Rationale appears in Chapter 3. The implementation uses Python 3.14.3, Pynini 2.1.7, OpenFst (bundled with Pynini 2.1.7), and NLTK 3.9.4 for data cleaning.
 
 == Research Locale
 
@@ -24,21 +23,6 @@ The study was conducted primarily at Mindanao State University, Marawi City, Lan
 == Development Methodology
 
 The system was built through iterative development. Each phase was compiled and tested individually on known words before composing it with preceding phases. Errors were traced and rules refined before proceeding to the next phase. Two mid-course corrections occurred. The apostrophe-to-glottal rule was disabled after inspection revealed inconsistent apostrophe usage in the source dataset. Schwa epenthesis rules were disabled after published descriptions proved insufficient. The full pipeline was recompiled and retested after each modification.
-
-== Conceptual Framework
-
-#figure(
-  caption: [Conceptual framework for the Meranaw G2P system, organized as an extended context-input-process-output (CIPO) model. The framework maps the four specific objectives (O1--O4) to system components. Solid arrows represent data flow; the dashed arrow represents the evaluation feedback loop.],
-  g2p-framework(),
-)
-
-The conceptual framework in Figure 3.1 follows the input-process-output (IPO) model, extended with context and evaluation. The framework rests on the result of #cite(<kaplan_regular_1994>, form: "author"): an ordered set of context-sensitive rewrite rules defines a regular relation. The G2P mapping from Meranaw text to phonemic transcription is therefore a regular relation. The pipeline is extensible: rules are stored as text files separate from engine code; adding or reordering rules requires editing a YAML or TSV file, not Python source.
-
-The context (Objective 1) consists of three knowledge sources: published phonological descriptions of Meranaw, a digitized Meranaw lexicon, and a native-speaker expert validator. These supply the linguistic knowledge that the process formalizes and the evaluation validates against.
-
-The input is a Meranaw word in the modern Meranaw orthography. The process (Objectives 2 and 3) formalizes linguistic descriptions into executable rewrite rules and compiles them into a composed FST. Context-free mappings are encoded in TSV files. Context-sensitive rules are encoded in YAML files specifying input, output, left context, right context, and mode. An exception dictionary provides direct lookup for words that bypass the cascade. The rules are compiled into individual FSTs and composed in the order specified by the pipeline manifest. The composed transducer handles all five phases in a single pass, with the exception dictionary applied as a final override. The output is a deterministic IPA phonemic transcription. Rule tracing records which files fired, which rules triggered, and what intermediate forms were produced at each phase.
-
-The evaluation (Objective 4) compares the system's output against a stratified gold standard validated by an expert. Errors are classified by type, and corrections feed back into the process without engine code changes (shown as a dashed arrow in Figure 3.1). The cascade ordering is enforced by the pipeline manifest: digraph mapping must complete before glottal resolution because expanding a circumflex vowel creates new vowel adjacencies that hiatus must see.
 
 == System Architecture
 

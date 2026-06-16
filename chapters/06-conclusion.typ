@@ -3,8 +3,8 @@
 #apply-setup()
 #show: body => apply-standalone(body)
 
-#context { state("ch-number").update(5) }
-#counter(heading).update(4)
+#context { state("ch-number").update(6) }
+#counter(heading).update(5)
 
 = Conclusion and Recommendations
 

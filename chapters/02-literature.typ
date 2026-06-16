@@ -8,43 +8,7 @@
 
 = Review of Related Literature
 
-This chapter reviews three bodies of literature: finite-state transducer theory (2.1), existing G2P approaches and Philippine applications (2.2), and Meranaw phonology and orthography (2.3). Section 2.4 synthesizes these themes to identify the gap.
-
-== Finite-State Transducers in Language Processing
-
-A finite-state transducer (FST) maps one sequence of symbols to another @mohri_finite-state_1997. A network of states connected by labeled transitions defines the mapping. Each transition reads an input symbol and writes an output symbol. A path through the transducer from a start state to a final state produces a complete input-output pair: a G2P transducer might read "cats" and write "/kæts/", mapping spelling to pronunciation.
-
-The mapping between an input language and an output language is a regular relation: it can be computed with a fixed amount of memory. The transducer tracks only which state it is in, never the full input history. Computation time depends only on input length, not transducer size @mohri_finite-state_1997.
-
-A weighted FST assigns a numerical score to each transition @allauzen_openfst_2007. Weights may encode probabilities, penalties, or any quantity accumulating along a path @mohri_weighted_2002. Scores come from a semiring (a set of values with two operations): one for combining scores along a path, one for choosing between paths. For deterministic G2P, the tropical semiring is used: minimum for choosing, addition for combining. Each valid path has cost zero; all others have infinite cost. The transducer finds the unique correct output or, when multiple outputs exist, the lowest-cost one.
-
-Regular relations are closed under composition: composing two FSTs produces another FST @mohri_finite-state_1997. If the first maps I to M and the second maps M to O, the composed transducer maps I to O directly. The intermediate form M vanishes: the composed machine encodes both steps in a single pass. This guarantee means any cascade of transducers can collapse into one. The result is never more complex than the inputs.
-
-Composition uses a state-pair construction @mohri_weighted_2002: for each state pair from the two input FSTs, the composed machine has a combined state. A transition exists where both FSTs share the same intermediate symbol. @mohri_weighted_2002 describe composition as "the transducer operation for combining different levels of representation" (p. 73).
-
-In a G2P pipeline, composition chains rule phases together. Without composition, each phase produces a separate intermediate string. With composition, the entire cascade becomes one transducer.
-
-=== Compiling Phonological Rules into FSTs
-
-#cite(<kaplan_regular_1994>, form: "author") proved that an ordered set of context-sensitive rewrite rules defines a regular relation and can be modeled by an FST. An ordered set means rules fire in sequence: each rule's input is the output of the previous one. A context-sensitive rule takes the form "change X to Y when X appears between L and R": it applies only in a specific environment, not everywhere. They wrote: "a single finite-state transducer whose behavior simulates the whole set can therefore be constructed by composing the transducers corresponding to the individual rules" (p. 331). This proof establishes the foundation for G2P systems: any set of phonological rewrite rules, regardless of complexity, can compile into one FST.
-
-Their example uses two rules for an abstract nasal N. Rule 1 changes N to m before labial consonants (p, b, m). Rule 2 changes remaining N to n @kaplan_regular_1994. Applied in order, N before labials becomes m, elsewhere becomes n. Reversed, N becomes n everywhere and Rule 1 never fires. The ordering matters. Composing the two transducers produces one machine that handles both cases correctly in a single pass, matching sequential application exactly.
-
-#cite(<karttunen_replace_1995>, form: "author") defined a general "replace operator" that compiles rewrite rules directly into FSTs. A rule takes the form `α → β / λ _ ρ` (α is the target, β the replacement, λ the left context, ρ the right context). The operator uses six steps: markers bracket the target (InsertBrackets), are constrained to appear within the specified contexts (ConstrainBrackets, LeftContext, RightContext), trigger replacement (Replace), and are removed from output (RemoveBrackets). Together these steps ensure the rule applies precisely where the context matches and nowhere else. Four orientations control behavior. The upward orientation applies all replacements at once. Right and left orientations apply directionally, modeling processes like vowel harmony (p. 21). Karttunen notes the operator is a "close relative" of the rewrite operator in #cite(<kaplan_regular_1994>, form: "author"). It is the direct algorithmic predecessor of the context-dependent rewrite compiler (cdrewrite), the function Pynini supplies for compiling rules in this study.
-
-=== FST Software Libraries
-
-OpenFst @allauzen_openfst_2007 is a C++ library providing weighted FST representations and over twenty-five operations (composition, determinization, minimization, shortest path, inversion, projection, union, concatenation, Kleene closure). It is templated for different weight and label types and supports boolean, probability, log, tropical, and string semirings. Lazy evaluation means transducers are built incrementally: states and transitions are created only when visited during traversal. If only part of a transducer is explored, the rest costs no memory.
-
-Pynini @gorman_pynini_2016 extends OpenFst with Python bindings and grammar compilation functions. `cdrewrite` compiles context-dependent rewrite rules into FSTs. `string_map` builds compact prefix-tree representations of pronunciation lexicons from tab-separated files. `optimize` removes epsilon transitions, merges identical arcs, makes the transducer deterministic, and finds the smallest equivalent machine. @gorman_pynini_2016 note: "Pynini takes advantage of Python's substantial standard library, expressive syntax, and tools for debugging, linting, and interactive development" (p. 76). Pynini was chosen because its compilation functions translate linguist-friendly rule files (YAML, TSV) into executable FSTs without raw finite-state code.
-
-=== Why FSTs for Meranaw
-
-These theoretical foundations have direct implications for Meranaw G2P. The language requires cascading rule order: one rule must finish before the next starts because the output of the first changes what the second sees. Digraph mapping must complete before glottal resolution. Expanding a circumflex vowel (e.g., â to aʔ) creates new vowel adjacencies invisible in the original orthography. If hiatus ran before glottal resolution, it would miss these adjacencies. Composition enforces the order mathematically: each phase compiles into its own FST, and composing them in sequence ensures the cascade applies as defined @lobel_maranao_2009 @lobel_maranao_2011.
-
-`cdrewrite` handles context-sensitivity through left and right context specifications. A rule like "â resolves to aʔ at the end of a word" uses an explicit right context. Rules like "insert w between o and a" use explicit left and right contexts. The function applies the rule only where the contexts match, unlike simple string replacement.
-
-The theoretical framework is mature; the libraries are available. The gap is domain-specific: Meranaw's documented phonological rules @lobel_maranao_2009 @lobel_maranao_2011 have not been formalized into an executable FST pipeline. Prose descriptions cannot be executed by a computer.
+This chapter reviews two bodies of literature: existing G2P approaches and Philippine applications (2.1), and Meranaw phonology and orthography (2.2). Section 2.3 synthesizes these themes to identify the gap. The theoretical foundation for FST-based G2P is presented in Chapter 3.
 
 == Grapheme-to-Phoneme Conversion: Approaches and Systems
 
@@ -126,10 +90,10 @@ The modern Meranaw orthography is deliberately shallow @lobel_maranao_2009. The 
 
 == Synthesis
 
-The three bodies of literature converge on a single gap. FST theory establishes that ordered context-sensitive rewrite rules define regular relations compilable into a single transducer @kaplan_regular_1994 @karttunen_replace_1995, and Pynini and OpenFst provide the implementation @gorman_pynini_2016 @allauzen_openfst_2007. Existing G2P approaches demonstrate that both rule-based and data-driven methods achieve high accuracy for languages with documented phonology @mortensen_epitran_2018 @aquino_g2p_2019, but data-driven methods require training data that Meranaw lacks @hammond_low-resource_2023. Meranaw's phonological rules are documented in detail @lobel_maranao_2009 @lobel_maranao_2011 but remain in prose rather than computational notation.
+The two bodies of literature and the theoretical framework (Chapter 3) converge on a single gap. Existing G2P approaches demonstrate that both rule-based and data-driven methods achieve high accuracy for languages with documented phonology @mortensen_epitran_2018 @aquino_g2p_2019, but data-driven methods require training data that Meranaw lacks @hammond_low-resource_2023. Meranaw's phonological rules are documented in detail @lobel_maranao_2009 @lobel_maranao_2011 but remain in prose rather than computational notation.
 
 No G2P system covers Meranaw. The language has a shallow orthography, documented phonological rules, and no training data. A rule-based FST approach is the appropriate choice: it requires only the published descriptions, not a pronunciation lexicon. What is missing is not knowledge but execution. The documented rules have not been formalized into rewrite notation, compiled into transducers, or composed into a verifiable pipeline.
 
-This study addresses that gap by building the first executable G2P system for Meranaw. The three themes map to the research objectives: the phonological rules are synthesized from the literature (Objective 1), formalized into rewrite notation (Objective 2), implemented as an integrated finite-state transducer pipeline (Objective 3), and evaluated against reference transcriptions (Objective 4).
+This study addresses that gap by building the first executable G2P system for Meranaw. The two themes and the theoretical framework (Chapter 3) map to the research objectives: the phonological rules are synthesized from the literature (Objective 1), formalized into rewrite notation (Objective 2), implemented as an integrated finite-state transducer pipeline (Objective 3), and evaluated against reference transcriptions (Objective 4).
 
 #bibliography-guard()

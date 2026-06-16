@@ -36,11 +36,13 @@
 #if meta.page.page_break_between_chapters { pagebreak() }
 #include "chapters/02-literature.typ"
 #if meta.page.page_break_between_chapters { pagebreak() }
-#include "chapters/03-methodology.typ"
+#include "chapters/03-theory.typ"
 #if meta.page.page_break_between_chapters { pagebreak() }
-#include "chapters/04-results.typ"
+#include "chapters/04-methodology.typ"
 #if meta.page.page_break_between_chapters { pagebreak() }
-#include "chapters/05-conclusion.typ"
+#include "chapters/05-results.typ"
+#if meta.page.page_break_between_chapters { pagebreak() }
+#include "chapters/06-conclusion.typ"
 
 #in-chapters.update(false)
 
@@ -52,5 +54,5 @@
 #if meta.page.page_break_between_chapters { pagebreak() }
 #set heading(numbering: none)
 #set par(first-line-indent: 0pt)
-#include "chapters/06-appendices.typ"
+#include "chapters/07-appendices.typ"
 #set par(first-line-indent: first_line_indent)

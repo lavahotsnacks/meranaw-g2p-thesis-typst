@@ -3,8 +3,8 @@
 #apply-setup()
 #show: body => apply-standalone(body)
 
-#context { state("ch-number").update(4) }
-#counter(heading).update(3)
+#context { state("ch-number").update(5) }
+#counter(heading).update(4)
 
 = Results and Discussion
 
@@ -12,11 +12,11 @@ This chapter presents the quantitative results, error analysis, rule coverage, a
 
 == Evaluation Overview
 
-The pipeline was evaluated against a 200-word gold standard (Chapter 3). The Head of the Meranaw Orthography Team at Mindanao State University reviewed each transcription, accepting or correcting with notes.
+The pipeline was evaluated against a 200-word gold standard (Chapter 4). The Head of the Meranaw Orthography Team at Mindanao State University reviewed each transcription, accepting or correcting with notes.
 
 == Quantitative Results
 
-Table 4.1 presents the evaluation results by annotation category.
+Table 5.1 presents the evaluation results by annotation category.
 
 #figure(
   caption: [Evaluation results by annotation category for the 200-word gold standard. The horizontal rule separates entries the system transcribed correctly from annotated entries.],
