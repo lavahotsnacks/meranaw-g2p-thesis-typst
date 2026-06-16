@@ -20,3 +20,5 @@
     csl: "chicago-author-date",
   ),
 )
+
+#let line_leading = (meta.page.line_spacing - 1) * 1em

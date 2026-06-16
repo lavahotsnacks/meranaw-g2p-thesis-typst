@@ -31,3 +31,4 @@ language = "en"
 page_break_between_chapters = true
 chapter_heading_two_line = true
 chapter_number_format = "I"
+line_spacing = 2.0
